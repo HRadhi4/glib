@@ -259,3 +259,24 @@ pub fn export(pid: &str, note: Note) -> Result<Value> {
     r.as_object_mut().unwrap().extend(obj(master::report(&out, SR)));
     Ok(r)
 }
+
+/// No recording: the whole script read in the chosen accent (British or American), given the
+/// person's voice from their voice samples, and joined into one audio file.
+pub fn autoread(pid: &str, accent: Option<&str>, note: Note) -> Result<Value> {
+    if let Some(a) = accent.filter(|a| config::ACCENTS.iter().any(|(k, _)| k == a)) {
+        let mut c = Map::new();
+        c.insert("accent".into(), json!(a));
+        config::save(&c);
+    }
+    if vc::voice_files().is_empty() {
+        return Err("Reading without a recording needs to know your voice. Record a sample in the My Voice tab first.".into());
+    }
+    let n = io(store::load(pid))?["lines"].as_array().map(|l| l.len()).unwrap_or(0);
+    for i in 0..n {
+        note(&format!("Reading line {} of {n}", i + 1));
+        io(store::update_line(pid, i, obj(json!({"choice": "rebuilt"}))))?; // use the read version of every line
+        rebuild(pid, i, &|_| {})?;
+    }
+    note("Joining the lines");
+    export(pid, note)
+}
