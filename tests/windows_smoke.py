@@ -1,7 +1,7 @@
 """End-to-end test of an installed Glib, driven through its own local web interface.
 
-Run with Glib's bundled Python while Glib is running:
-    "%LOCALAPPDATA%\\Programs\\Glib\\runtime\\python.exe" tests\\windows_smoke.py OUTDIR
+Run while Glib is running, with any Python 3 that has kokoro-onnx, soundfile and numpy:
+    python tests\\windows_smoke.py OUTDIR
 
 A synthetic speaker (a different text-to-speech voice with an American accent) stands in for
 the user: it records voice samples, reads takes with slips, and Glib must Polish and Rebuild them.
@@ -104,7 +104,7 @@ if not s["engines"]["rebuild_ready"]:
     sys.exit(1)
 
 # ------------------------------------------------------------------ 3. a stand-in speaker
-from kokoro_onnx import Kokoro  # noqa: E402  (bundled with Glib)
+from kokoro_onnx import Kokoro  # noqa: E402
 
 K = Kokoro(str(DATA / "models" / "kokoro-v1.0.onnx"), str(DATA / "models" / "voices-v1.0.bin"))
 SPEAKER = "am_michael"
@@ -252,21 +252,6 @@ if s["engines"]["rebuild_ready"]:
         (OUT / f"line{i + 1}_rebuilt_highest.wav").write_bytes(
             call(f"/api/projects/{pid}/lines/{i}/rebuilt.wav", raw=True))
 call("/api/settings", "POST", {"voice_quality": "standard"})
-
-# ------------------------------------------------------------------ 8. converter internals
-sys.path.insert(0, os.environ.get("GLIB_APP", ""))
-try:
-    from glib import vc, tts, config  # noqa: E402
-    x, sr = tts.read_aloud(" ".join(PASSAGES[0].split()[:60]), config.load())
-    log("long_source", seconds=round(len(x) / sr, 1))
-    for piece in (9.0, 30.0):
-        vc.PIECE_S = piece
-        t0 = time.time()
-        y, ysr = vc.convert(x, sr)
-        sf.write(OUT / f"long_piece{int(piece)}.wav", y, ysr)
-        log("long_convert", piece_seconds=piece, out_seconds=round(len(y) / ysr, 1), work=round(time.time() - t0, 1))
-except Exception as e:
-    log("long_convert_error", error=repr(e))
 
 shutil.copy(DATA / "glib.log", OUT / "glib.log") if (DATA / "glib.log").exists() else None
 log("done")

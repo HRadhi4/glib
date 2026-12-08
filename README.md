@@ -90,9 +90,10 @@ own licences (THIRD-PARTY-NOTICES.md).
 
 ## For developers
 
-Python 3.12. `glib/` holds the app: `server.py` (local web server), `pipeline.py` (Polish,
-Rebuild, export), `master.py` (finishing chain), `align.py` (script comparison), `asr.py`,
-`tts.py`, `vc.py` (voice conversion), `models.py` (engine downloads) and `web/index.html`
-(the interface). Run from source with `pip install -r requirements.txt` then `python -m glib`.
-The installer is built and tested on Windows by `.github/workflows/windows.yml` from
-`installer/glib.iss`.
+Written in Rust. `crates/core` is the engine: `pipeline.rs` (Polish, Rebuild, reading without a
+recording, export), `master.rs` (finishing chain), `align.rs` (script comparison), `engines.rs`
+(listening and noise removal), `g2p.rs` (pronunciation), `tts.rs` (reader), `vc.rs` (voice
+conversion) and `models.rs` (engine downloads). `crates/app` is the program: the local connection
+behind the window, recording, the job queue, and `ui/index.html` (the interface). Build with
+`cargo build --release -p glib`. The installer is built and tested on Windows by
+`.github/workflows/windows.yml` from `installer/glib.iss`.

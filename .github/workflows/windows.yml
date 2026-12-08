@@ -2,7 +2,7 @@ name: Windows installer
 
 on:
   push:
-    branches: [main]
+    branches: [main, rust]
     paths-ignore: ["**.md"]
   workflow_dispatch:
 
@@ -24,50 +24,37 @@ jobs:
         id: v
         shell: pwsh
         run: |
-          $v = (Select-String -Path glib\__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
           "version=$v" >> $env:GITHUB_OUTPUT
 
-      - name: Bundle a private copy of Python
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download --repo astral-sh/python-build-standalone --pattern "cpython-3.12.*-x86_64-pc-windows-msvc-install_only.tar.gz" -D dl
-          $tgz = (Get-ChildItem dl\*.tar.gz)[0]
-          "Python runtime: $($tgz.Name)" | Tee-Object -FilePath build-info.txt
-          New-Item -ItemType Directory -Force build\app | Out-Null
-          tar -xzf $tgz.FullName -C build
-          Move-Item build\python build\app\runtime
-          build\app\runtime\python.exe -m pip install --no-cache-dir --only-binary :all: --disable-pip-version-check -r requirements.txt *>> steps.log
-          if ($LASTEXITCODE -ne 0) { "pip install failed" >> build-info.txt; exit 1 }
-          build\app\runtime\python.exe -m pip list --format=freeze | Tee-Object -Append -FilePath build-info.txt
-
-      - name: Slim the runtime
+      - name: Build Glib
         shell: pwsh
         run: |
-          $r = "build\app\runtime"
-          foreach ($d in "Lib\test","Lib\idlelib","Lib\tkinter","Lib\turtledemo","tcl","Lib\ensurepip","include","libs","Scripts") {
-            if (Test-Path "$r\$d") { Remove-Item -Recurse -Force "$r\$d" }
-          }
-          Get-ChildItem -Recurse -Directory "$r\Lib\site-packages" -Include tests,test,__pycache__ | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-          "{0:N0} MB runtime" -f ((Get-ChildItem -Recurse $r | Measure-Object Length -Sum).Sum / 1MB) | Tee-Object -Append -FilePath build-info.txt
+          rustc --version | Tee-Object -FilePath build-info.txt
+          cargo build --release -p glib *>> steps.log
+          if ($LASTEXITCODE -ne 0) { "cargo build failed" >> build-info.txt; Get-Content steps.log -Tail 60; exit 1 }
+          $env:PATH = "$PWD\target\release;$env:PATH"   # the speech engine libraries sit next to the program
+          cargo test --release -p glib-core *>> steps.log
+          if ($LASTEXITCODE -ne 0) { "unit tests failed" >> build-info.txt; Get-Content steps.log -Tail 60; exit 1 }
+          "unit tests passed" >> build-info.txt
 
       - name: Add Glib
         shell: pwsh
         run: |
           "step: add glib" >> build-info.txt
-          # Microsoft C++ runtime next to Python, so Glib works on PCs without the Visual C++ Redistributable
+          New-Item -ItemType Directory -Force build\app\assets | Out-Null
+          Copy-Item target\release\glib.exe build\app\
+          Copy-Item target\release\*.dll build\app\
+          # Microsoft C++ runtime next to Glib, so it works on PCs without the Visual C++ Redistributable
           foreach ($d in "msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll","vcruntime140.dll","vcruntime140_1.dll","concrt140.dll") {
-            if (-not (Test-Path "build\app\runtime\$d") -and (Test-Path "$env:WINDIR\System32\$d")) { Copy-Item "$env:WINDIR\System32\$d" build\app\runtime\ }
+            if (-not (Test-Path "build\app\$d") -and (Test-Path "$env:WINDIR\System32\$d")) { Copy-Item "$env:WINDIR\System32\$d" build\app\ }
           }
-          Copy-Item -Recurse glib build\app\glib
-          Copy-Item -Recurse assets build\app\assets
+          Copy-Item assets\glib.ico build\app\assets\
           Copy-Item LICENSE.md,COMMERCIAL-LICENSE.md,THIRD-PARTY-NOTICES.md,README.md build\app\
+          Copy-Item crates\core\assets\LICENSE-g2p_en.txt build\app\
           "Glib is installed in this folder. Your recordings are in %LOCALAPPDATA%\Glib." | Set-Content build\app\installed.flag
           Copy-Item LICENSE.md build\license.txt
-          # pre-compile for a faster first start; a few files in Python's own library never compile, that is expected
-          build\app\runtime\python.exe -m compileall -q build\app\glib build\app\runtime\Lib\site-packages *>> steps.log
-          $global:LASTEXITCODE = 0
+          Get-ChildItem build\app | ForEach-Object { "{0} {1:N1} MB" -f $_.Name, ($_.Length / 1MB) } | Tee-Object -Append -FilePath build-info.txt
 
       - name: Build the installer
         shell: pwsh
@@ -84,31 +71,37 @@ jobs:
           Start-Process -Wait $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon","/LOG=install.log"
           $app = "$env:LOCALAPPDATA\Programs\Glib"
           $checks = @(
-            "program folder: " + (Test-Path "$app\runtime\pythonw.exe"),
+            "program folder: " + (Test-Path "$app\glib.exe"),
             "start menu: " + (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Glib.lnk"),
             "desktop: " + (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Glib.lnk"),
             "uninstaller: " + (Test-Path "$app\unins000.exe")
           )
           $checks | Tee-Object -Append -FilePath build-info.txt
 
+      - name: A Python for the test speaker
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Run Glib and test it end to end
         shell: pwsh
         env:
           GLIB_NO_WINDOW: "1"
         run: |
+          python -m pip install --disable-pip-version-check -q kokoro-onnx soundfile numpy *>> steps.log
           $app = "$env:LOCALAPPDATA\Programs\Glib"
-          $env:GLIB_APP = $app
           # occupy Glib's usual port first, as Docker/WSL often do on real PCs: Glib must pick another one
-          $blocker = Start-Process "$app\runtime\python.exe" -ArgumentList "-m","http.server","8756","--bind","127.0.0.1" -PassThru -WindowStyle Hidden
+          $blocker = Start-Process python -ArgumentList "-m","http.server","8756","--bind","127.0.0.1" -PassThru -WindowStyle Hidden
           Start-Sleep 2
-          Start-Process "$app\runtime\pythonw.exe" -ArgumentList "-m","glib" -WorkingDirectory $app
+          Start-Process "$app\glib.exe" -WorkingDirectory $app
           Start-Sleep 5
           # a second launch must find the running copy, not start another
-          Start-Process "$app\runtime\pythonw.exe" -ArgumentList "-m","glib" -WorkingDirectory $app
-          & "$app\runtime\python.exe" tests\windows_smoke.py smoke_out *>> steps.log
+          Start-Process "$app\glib.exe" -WorkingDirectory $app
+          Start-Sleep 3
+          python tests\windows_smoke.py smoke_out *>> steps.log
           $code = $LASTEXITCODE
           "smoke exit: $code" | Tee-Object -Append -FilePath build-info.txt
-          "glib processes running: " + @(Get-Process pythonw -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$app\runtime\*" }).Count | Tee-Object -Append -FilePath build-info.txt
+          "glib processes running: " + @(Get-Process glib -ErrorAction SilentlyContinue).Count | Tee-Object -Append -FilePath build-info.txt
           Copy-Item "$env:LOCALAPPDATA\Glib\glib.log" smoke_out\ -ErrorAction SilentlyContinue
           Stop-Process -Id $blocker.Id -ErrorAction SilentlyContinue
           if ($code -ne 0) { exit 1 }

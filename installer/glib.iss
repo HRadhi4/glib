@@ -48,24 +48,25 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 
 [InstallDelete]
-; a clean program folder on every update (user data lives elsewhere)
+; a clean program folder on every update (user data lives elsewhere); also removes the parts of older versions
 Type: filesandordirs; Name: "{app}\glib"
 Type: filesandordirs; Name: "{app}\runtime"
+Type: files; Name: "{app}\*.dll"
 
 [Files]
 Source: "..\build\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Glib"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-m glib"; WorkingDir: "{app}"; IconFilename: "{app}\assets\glib.ico"; Comment: "Record narration from a script"
-Name: "{autodesktop}\Glib"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-m glib"; WorkingDir: "{app}"; IconFilename: "{app}\assets\glib.ico"; Comment: "Record narration from a script"; Tasks: desktopicon
+Name: "{autoprograms}\Glib"; Filename: "{app}\glib.exe"; WorkingDir: "{app}"; IconFilename: "{app}\assets\glib.ico"; Comment: "Record narration from a script"
+Name: "{autodesktop}\Glib"; Filename: "{app}\glib.exe"; WorkingDir: "{app}"; IconFilename: "{app}\assets\glib.ico"; Comment: "Record narration from a script"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\runtime\pythonw.exe"; Parameters: "-m glib"; WorkingDir: "{app}"; Description: "Start Glib now"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\glib.exe"; WorkingDir: "{app}"; Description: "Start Glib now"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 ; stop Glib if it is still running so its files can be removed
-; (only Glib's own copy of Python is stopped, never other programs)
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Get-Process pythonw,python -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{app}\runtime\*' } | Stop-Process -Force"""; Flags: runhidden; RunOnceId: "StopGlib"
+; (only Glib's own program is stopped, never other programs)
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Get-Process glib,pythonw,python -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{app}\*' } | Stop-Process -Force"""; Flags: runhidden; RunOnceId: "StopGlib"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"

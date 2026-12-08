@@ -272,7 +272,7 @@ pub fn check_sample(x: &[f32], sr: u32) -> Value {
     let speech = speech_level_db(x, sr);
     let snr = speech - floor;
     let clipped = x.iter().filter(|v| v.abs() > 0.985).count() as f32 / x.len().max(1) as f32;
-    let r1 = |v: f32| (v * 10.0).round() / 10.0;
+    let r1 = |v: f32| (v as f64 * 10.0).round() / 10.0;
     let mut out = json!({"snr": r1(snr), "level": r1(speech)});
     let (verdict, text) = if clipped > 0.0005 {
         ("bad", "Too loud: the recording distorts. Move back a little or lower the microphone level.")

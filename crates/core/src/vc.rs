@@ -413,3 +413,12 @@ pub fn pick_reader(s: &Settings) -> String {
     let _ = std::fs::write(&cache, serde_json::json!({"sig": sig, "voice": best, "your_pitch_hz": target.round()}).to_string());
     best
 }
+
+/// Study the voice samples ahead of time for the engine Rebuild will use (cached).
+pub fn learn(s: &Settings, progress: &dyn Fn(&str)) -> Result<()> {
+    if engine_for(s) == "match" {
+        with_match(s, |m| learn_match(m, progress))
+    } else {
+        learn_voice(s, progress)
+    }
+}

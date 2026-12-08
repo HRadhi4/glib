@@ -19,18 +19,19 @@ The two kNN-VC files are hosted on this repository's `models` branch with their 
 
 Chatterbox's optional Perth watermark is not applied by Glib.
 
-## Bundled with the installer
+## Built into Glib
 
-- Python 3.12 runtime (python-build-standalone): Python Software Foundation License.
-- sherpa-onnx (Apache-2.0), kokoro-onnx (MIT), ONNX Runtime (MIT), NumPy and SciPy (BSD-3-Clause),
-  soundfile (BSD-3-Clause; libsndfile LGPL-2.1), sounddevice (MIT; PortAudio MIT), FastAPI (MIT),
-  Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause), Pydantic (MIT), python-multipart (Apache-2.0),
-  and their dependencies, each under its own licence.
+Glib is written in Rust. Its main parts:
 
-**Note on GPL components.** kokoro-onnx works out pronunciation with `phonemizer` (GPL-3.0-or-later)
-and the eSpeak NG library (GPL-3.0-or-later, loaded through `espeakng-loader`). Glib does not copy
-or change their code. Anyone who sells commercial licences for Glib should take legal advice on how
-the GPL applies to distributing them together, or replace that pronunciation step first.
+- ONNX Runtime (MIT) and sherpa-onnx (Apache-2.0), shipped as libraries next to `glib.exe`.
+- ort (MIT or Apache-2.0), the Rust connection to ONNX Runtime.
+- misaki-rs (MIT), the reader's pronunciation dictionary, and the g2p_en letter-to-sound model
+  (Kyubyong Park, Apache-2.0; see LICENSE-g2p_en.txt) for words that are not in it.
+- cpal (Apache-2.0) for the microphone, hound (Apache-2.0) and Symphonia (MPL-2.0, unmodified)
+  for sound files, tiny_http, ureq, rustls, ndarray, regex, serde and their dependencies, under
+  MIT, Apache-2.0, BSD, ISC, Zlib, Unicode and similar permissive licences.
+
+No GPL code is used: the reader no longer depends on eSpeak.
 
 ## Installer
 
@@ -38,4 +39,4 @@ Built with Inno Setup (Jordan Russell and Martijn Laan, Inno Setup License).
 
 ## Logo
 
-The Glib logo files in `assets`, `installer` and `glib/web/assets` belong to the copyright holder of Glib.
+The Glib logo files in `assets`, `installer` and `crates/app/ui/assets` belong to the copyright holder of Glib.
