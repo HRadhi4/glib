@@ -1,0 +1,136 @@
+﻿2026-12-08 18:50:56.671   Log opened. (Time zone: UTC+00:00)
+2026-12-08 18:50:56.671   Setup version: Inno Setup version 6.7.1
+2026-12-08 18:50:56.671   Original Setup EXE: D:\a\glib\glib\dist\GlibSetup-0.3.0.exe
+2026-12-08 18:50:56.671   Setup command line: /SL5="$300C6,20912256,958976,D:\a\glib\glib\dist\GlibSetup-0.3.0.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon /LOG=install.log
+2026-12-08 18:50:56.671   Windows version: 10.0.26100
+2026-12-08 18:50:56.671   Windows architecture: x64 (64-bit)
+2026-12-08 18:50:56.671   Machine types supported by system: x86 x64
+2026-12-08 18:50:56.671   User privileges: Administrative
+2026-12-08 18:50:56.675   Administrative install mode: No
+2026-12-08 18:50:56.675   Install mode root key: HKEY_CURRENT_USER
+2026-12-08 18:50:56.675   64-bit install mode: Yes
+2026-12-08 18:50:56.675   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-08 18:50:56.677   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-3FORSWVSQU.tmp
+2026-12-08 18:52:04.972   Found 11 files to register with RestartManager.
+2026-12-08 18:52:04.972   Calling RestartManager's RmGetList.
+2026-12-08 18:52:05.097   RmGetList finished successfully.
+2026-12-08 18:52:05.097   RestartManager found no applications using one of our files.
+2026-12-08 18:52:05.601   Starting the installation process.
+2026-12-08 18:52:05.603   Creating directory: C:\Users\runneradmin\AppData\Local\Programs
+2026-12-08 18:52:05.603   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glib
+2026-12-08 18:52:05.603   Directory for uninstall files: C:\Users\runneradmin\AppData\Local\Programs\Glib
+2026-12-08 18:52:05.603   Creating new uninstall log: C:\Users\runneradmin\AppData\Local\Programs\Glib\unins000.dat
+2026-12-08 18:52:12.964   -- File entry --
+2026-12-08 18:52:12.964   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\unins000.exe
+2026-12-08 18:52:12.964   Non-default bitness: 32-bit
+2026-12-08 18:52:17.543   Time stamp of our file: 2026-12-08 18:50:19.338
+2026-12-08 18:52:17.543   Installing the file.
+2026-12-08 18:52:17.989   Successfully installed the file.
+2026-12-08 18:52:17.989   -- File entry --
+2026-12-08 18:52:17.989   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\COMMERCIAL-LICENSE.md
+2026-12-08 18:52:17.989   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:17.989   Installing the file.
+2026-12-08 18:52:17.989   Successfully installed the file.
+2026-12-08 18:52:17.989   -- File entry --
+2026-12-08 18:52:17.989   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\concrt140.dll
+2026-12-08 18:52:17.989   Time stamp of our file: 2026-10-23 17:57:42.000
+2026-12-08 18:52:17.989   Installing the file.
+2026-12-08 18:52:18.001   Successfully installed the file.
+2026-12-08 18:52:18.001   -- File entry --
+2026-12-08 18:52:18.001   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\glib.exe
+2026-12-08 18:52:18.001   Time stamp of our file: 2026-12-08 18:47:22.000
+2026-12-08 18:52:18.001   Installing the file.
+2026-12-08 18:52:18.994   Successfully installed the file.
+2026-12-08 18:52:18.994   -- File entry --
+2026-12-08 18:52:18.994   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\installed.flag
+2026-12-08 18:52:18.994   Time stamp of our file: 2026-12-08 18:49:52.000
+2026-12-08 18:52:18.994   Installing the file.
+2026-12-08 18:52:18.996   Successfully installed the file.
+2026-12-08 18:52:18.996   -- File entry --
+2026-12-08 18:52:18.996   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\LICENSE-g2p_en.txt
+2026-12-08 18:52:18.996   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:18.996   Installing the file.
+2026-12-08 18:52:18.996   Successfully installed the file.
+2026-12-08 18:52:18.996   -- File entry --
+2026-12-08 18:52:18.996   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\LICENSE.md
+2026-12-08 18:52:18.996   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:18.996   Installing the file.
+2026-12-08 18:52:18.998   Successfully installed the file.
+2026-12-08 18:52:18.998   -- File entry --
+2026-12-08 18:52:18.998   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\msvcp140.dll
+2026-12-08 18:52:18.998   Time stamp of our file: 2026-10-23 17:57:44.000
+2026-12-08 18:52:18.998   Installing the file.
+2026-12-08 18:52:19.011   Successfully installed the file.
+2026-12-08 18:52:19.011   -- File entry --
+2026-12-08 18:52:19.011   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\msvcp140_1.dll
+2026-12-08 18:52:19.011   Time stamp of our file: 2026-10-23 17:57:44.000
+2026-12-08 18:52:19.011   Installing the file.
+2026-12-08 18:52:19.013   Successfully installed the file.
+2026-12-08 18:52:19.013   -- File entry --
+2026-12-08 18:52:19.013   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\msvcp140_2.dll
+2026-12-08 18:52:19.013   Time stamp of our file: 2026-10-23 17:57:44.000
+2026-12-08 18:52:19.013   Installing the file.
+2026-12-08 18:52:19.019   Successfully installed the file.
+2026-12-08 18:52:19.019   -- File entry --
+2026-12-08 18:52:19.019   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\onnxruntime.dll
+2026-12-08 18:52:19.021   Time stamp of our file: 2026-11-22 15:48:24.000
+2026-12-08 18:52:19.021   Installing the file.
+2026-12-08 18:52:19.385   Successfully installed the file.
+2026-12-08 18:52:19.385   -- File entry --
+2026-12-08 18:52:19.385   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\onnxruntime_providers_shared.dll
+2026-12-08 18:52:19.385   Time stamp of our file: 2026-11-22 15:48:24.000
+2026-12-08 18:52:19.385   Installing the file.
+2026-12-08 18:52:19.387   Successfully installed the file.
+2026-12-08 18:52:19.387   -- File entry --
+2026-12-08 18:52:19.387   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\README.md
+2026-12-08 18:52:19.387   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:19.387   Installing the file.
+2026-12-08 18:52:19.389   Successfully installed the file.
+2026-12-08 18:52:19.389   -- File entry --
+2026-12-08 18:52:19.389   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\sherpa-onnx-c-api.dll
+2026-12-08 18:52:19.389   Time stamp of our file: 2026-11-22 15:58:06.000
+2026-12-08 18:52:19.389   Installing the file.
+2026-12-08 18:52:19.502   Successfully installed the file.
+2026-12-08 18:52:19.502   -- File entry --
+2026-12-08 18:52:19.502   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\sherpa-onnx-cxx-api.dll
+2026-12-08 18:52:19.504   Time stamp of our file: 2026-11-22 16:13:02.000
+2026-12-08 18:52:19.504   Installing the file.
+2026-12-08 18:52:19.579   Successfully installed the file.
+2026-12-08 18:52:19.579   -- File entry --
+2026-12-08 18:52:19.579   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\THIRD-PARTY-NOTICES.md
+2026-12-08 18:52:19.579   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:19.579   Installing the file.
+2026-12-08 18:52:19.581   Successfully installed the file.
+2026-12-08 18:52:19.581   -- File entry --
+2026-12-08 18:52:19.581   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\vcruntime140.dll
+2026-12-08 18:52:19.581   Time stamp of our file: 2026-10-23 17:57:48.000
+2026-12-08 18:52:19.581   Installing the file.
+2026-12-08 18:52:19.586   Successfully installed the file.
+2026-12-08 18:52:19.586   -- File entry --
+2026-12-08 18:52:19.586   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\vcruntime140_1.dll
+2026-12-08 18:52:19.586   Time stamp of our file: 2026-10-23 17:57:48.000
+2026-12-08 18:52:19.586   Installing the file.
+2026-12-08 18:52:19.587   Successfully installed the file.
+2026-12-08 18:52:19.587   -- File entry --
+2026-12-08 18:52:19.587   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Glib\assets\glib.ico
+2026-12-08 18:52:19.587   Time stamp of our file: 2026-12-08 18:42:18.000
+2026-12-08 18:52:19.587   Installing the file.
+2026-12-08 18:52:19.589   Creating directory: C:\Users\runneradmin\AppData\Local\Programs\Glib\assets
+2026-12-08 18:52:19.591   Successfully installed the file.
+2026-12-08 18:52:19.591   -- Icon entry --
+2026-12-08 18:52:19.591   Dest filename: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Glib.lnk
+2026-12-08 18:52:19.591   Creating the icon.
+2026-12-08 18:52:21.787   Successfully created the icon.
+2026-12-08 18:52:21.791   -- Icon entry --
+2026-12-08 18:52:21.791   Dest filename: C:\Users\runneradmin\Desktop\Glib.lnk
+2026-12-08 18:52:21.793   Creating the icon.
+2026-12-08 18:52:21.797   Successfully created the icon.
+2026-12-08 18:52:21.807   Saving uninstall information.
+2026-12-08 18:52:21.807   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\{8F3C2A51-6B7D-4E92-9C1A-5D0E7F4B2A10}_is1
+2026-12-08 18:52:21.807   Writing uninstall key values.
+2026-12-08 18:52:21.807   Detected previous administrative 64-bit install? No
+2026-12-08 18:52:21.807   Detected previous administrative 32-bit install? No
+2026-12-08 18:52:21.816   Installation process succeeded.
+2026-12-08 18:52:21.817   Need to restart Windows? No
+2026-12-08 18:52:21.819   Deinitializing Setup.
+2026-12-08 18:52:21.868   Log closed.

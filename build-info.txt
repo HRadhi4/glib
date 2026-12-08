@@ -1,0 +1,29 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+unit tests passed
+step: add glib
+onnxruntime.dll version: 1.28.2
+assets 0.0 MB
+COMMERCIAL-LICENSE.md 0.0 MB
+concrt140.dll 0.4 MB
+glib.exe 31.7 MB
+installed.flag 0.0 MB
+LICENSE-g2p_en.txt 0.0 MB
+LICENSE.md 0.0 MB
+msvcp140_1.dll 0.0 MB
+msvcp140_2.dll 0.3 MB
+msvcp140.dll 0.6 MB
+onnxruntime_providers_shared.dll 0.1 MB
+onnxruntime.dll 17.0 MB
+README.md 0.0 MB
+sherpa-onnx-c-api.dll 5.2 MB
+sherpa-onnx-cxx-api.dll 0.8 MB
+THIRD-PARTY-NOTICES.md 0.0 MB
+vcruntime140_1.dll 0.0 MB
+vcruntime140.dll 0.2 MB
+step: build installer
+GlibSetup-0.3.0.exe 21.2 MB
+program folder: True start menu: True desktop: True uninstaller: True
+smoke exit: 0
+glib processes running: 1
+after uninstall, program folder exists: False
+after uninstall, recordings kept: True

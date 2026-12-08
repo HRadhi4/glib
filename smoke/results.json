@@ -1,0 +1,612 @@
+{
+ "steps": [
+  {
+   "version": "0.3.0",
+   "port": 8757,
+   "data_folder": "C:\\Users\\runneradmin\\AppData\\Local\\Glib",
+   "engines": {
+    "items": [
+     {
+      "about": "Listens to your recording and compares it with the script",
+      "mb": 630,
+      "name": "listener",
+      "ready": false
+     },
+     {
+      "about": "Removes background noise at full studio quality",
+      "mb": 11,
+      "name": "denoiser",
+      "ready": false
+     },
+     {
+      "about": "Reader used by Rebuild (British and American voices)",
+      "mb": 310,
+      "name": "reader",
+      "ready": false
+     },
+     {
+      "about": "Reader voices",
+      "mb": 27,
+      "name": "reader_voices",
+      "ready": false
+     },
+     {
+      "about": "Learns your voice",
+      "mb": 216,
+      "name": "converter_enc",
+      "ready": false
+     },
+     {
+      "about": "Speaks in your voice",
+      "mb": 252,
+      "name": "converter_dec",
+      "ready": false
+     },
+     {
+      "about": "Learns the details of your voice",
+      "mb": 355,
+      "name": "match_encoder",
+      "ready": false
+     },
+     {
+      "about": "Rebuilds your voice from those details",
+      "mb": 66,
+      "name": "match_vocoder",
+      "ready": false
+     }
+    ],
+    "missing_mb": 1867,
+    "polish_ready": false,
+    "progress": {
+     "current": null,
+     "done_mb": 0,
+     "error": null,
+     "running": false,
+     "total_mb": 0
+    },
+    "rebuild_ready": false
+   },
+   "step": "app_up",
+   "t": 0.1
+  },
+  {
+   "hello": {
+    "app": "glib",
+    "version": "0.3.0"
+   },
+   "step": "second_launch_check",
+   "t": 0.1
+  },
+  {
+   "seconds": 48,
+   "ready": true,
+   "error": null,
+   "polish_ready": true,
+   "step": "engines",
+   "t": 48.6
+  },
+  {
+   "n": 1,
+   "minutes": 0.23,
+   "check": {
+    "level": -25.8,
+    "snr": 24.8,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 59.4
+  },
+  {
+   "n": 2,
+   "minutes": 0.5,
+   "check": {
+    "level": -25.7,
+    "snr": 24.9,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 69.5
+  },
+  {
+   "n": 3,
+   "minutes": 0.74,
+   "check": {
+    "level": -25.2,
+    "snr": 25.5,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 78.8
+  },
+  {
+   "n": 4,
+   "minutes": 0.99,
+   "check": {
+    "level": -25.5,
+    "snr": 25.0,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 87.9
+  },
+  {
+   "n": 5,
+   "minutes": 1.23,
+   "check": {
+    "level": -25.5,
+    "snr": 25.1,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 97.8
+  },
+  {
+   "n": 6,
+   "minutes": 1.46,
+   "check": {
+    "level": -25.6,
+    "snr": 25.0,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 107.1
+  },
+  {
+   "n": 7,
+   "minutes": 1.68,
+   "check": {
+    "level": -25.8,
+    "snr": 24.8,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 115.9
+  },
+  {
+   "n": 8,
+   "minutes": 1.95,
+   "check": {
+    "level": -25.7,
+    "snr": 24.9,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 125.9
+  },
+  {
+   "n": 9,
+   "minutes": 2.2,
+   "check": {
+    "level": -25.2,
+    "snr": 25.4,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 135.3
+  },
+  {
+   "n": 10,
+   "minutes": 2.44,
+   "check": {
+    "level": -25.6,
+    "snr": 25.0,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 144.4
+  },
+  {
+   "n": 11,
+   "minutes": 2.68,
+   "check": {
+    "level": -25.5,
+    "snr": 25.1,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 153.7
+  },
+  {
+   "n": 12,
+   "minutes": 2.91,
+   "check": {
+    "level": -25.6,
+    "snr": 24.9,
+    "text": "Good. A little background noise.",
+    "verdict": "ok"
+   },
+   "step": "voice_sample",
+   "t": 162.4
+  },
+  {
+   "line": 1,
+   "state": "good",
+   "slips_removed": 0,
+   "pause_removed": 1.0,
+   "flags": [],
+   "lufs": -16.3,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 2,
+   "state": "good",
+   "slips_removed": 1,
+   "pause_removed": 0.9,
+   "flags": [],
+   "lufs": -16.6,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 3,
+   "state": "good",
+   "slips_removed": 2,
+   "pause_removed": 0.9,
+   "flags": [],
+   "lufs": -16.6,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 4,
+   "state": "good",
+   "slips_removed": 0,
+   "pause_removed": 1.0,
+   "flags": [],
+   "lufs": -17.4,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 5,
+   "state": "check",
+   "slips_removed": 0,
+   "pause_removed": 1.0,
+   "flags": [
+    "Wrong word: said \u201cfifty\u201d, script says \u201c40\u201d"
+   ],
+   "lufs": -16.7,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 6,
+   "state": "good",
+   "slips_removed": 0,
+   "pause_removed": 0.8,
+   "flags": [],
+   "lufs": -16.7,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "line": 7,
+   "state": "good",
+   "slips_removed": 1,
+   "pause_removed": 0.9,
+   "flags": [],
+   "lufs": -16.8,
+   "true_peak": -1.0,
+   "step": "polish",
+   "t": 194.8
+  },
+  {
+   "seconds": 32,
+   "step": "polish_total",
+   "t": 194.8
+  },
+  {
+   "line": 1,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 1.9,
+    "state": "good",
+    "timing": {
+     "check": 102.8,
+     "finish": 102.5,
+     "read": 19.9,
+     "reader_pick": 18.6,
+     "voice": 102.5
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 2,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 3.3,
+    "state": "good",
+    "timing": {
+     "check": 18.3,
+     "finish": 17.9,
+     "read": 1.8,
+     "reader_pick": 0.0,
+     "voice": 17.9
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 3,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 3.2,
+    "state": "good",
+    "timing": {
+     "check": 17.9,
+     "finish": 17.6,
+     "read": 1.7,
+     "reader_pick": 0.0,
+     "voice": 17.5
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 4,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 3.3,
+    "state": "good",
+    "timing": {
+     "check": 18.1,
+     "finish": 17.7,
+     "read": 1.8,
+     "reader_pick": 0.0,
+     "voice": 17.6
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 5,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 4.0,
+    "state": "good",
+    "timing": {
+     "check": 20.0,
+     "finish": 19.6,
+     "read": 2.0,
+     "reader_pick": 0.0,
+     "voice": 19.5
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 6,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 7.3,
+    "state": "good",
+    "timing": {
+     "check": 29.0,
+     "finish": 28.2,
+     "read": 3.5,
+     "reader_pick": 0.0,
+     "voice": 28.1
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "line": 7,
+   "check": {
+    "engine": "natural",
+    "flags": [],
+    "reader": "bm_fable",
+    "seconds": 1.9,
+    "state": "good",
+    "timing": {
+     "check": 14.9,
+     "finish": 14.7,
+     "read": 1.2,
+     "reader_pick": 0.0,
+     "voice": 14.7
+    }
+   },
+   "step": "rebuild",
+   "t": 416.6
+  },
+  {
+   "seconds": 221.8,
+   "audio_seconds": 24.9,
+   "seconds_per_audio_second": 8.91,
+   "reader": {
+    "accent": "British",
+    "pitch": 119.0,
+    "voice": "Fable (male)"
+   },
+   "step": "rebuild_total",
+   "t": 416.6
+  },
+  {
+   "result": {
+    "file": "C:\\Users\\runneradmin\\AppData\\Local\\Glib\\projects\\smoke-test-20261208-185537\\Smoke test.wav",
+    "lufs": -16.3,
+    "minutes": 0.53,
+    "name": "Smoke test.wav",
+    "skipped": [],
+    "true_peak": -1.0,
+    "used": {
+     "polished": 6,
+     "raw": 0,
+     "rebuilt": 1
+    }
+   },
+   "step": "export",
+   "t": 417.6
+  },
+  {
+   "seconds": 32.6,
+   "checks": [
+    {
+     "engine": "match",
+     "flags": [],
+     "reader": "bm_fable",
+     "seconds": 3.8,
+     "state": "good",
+     "timing": {
+      "check": 21.0,
+      "finish": 20.6,
+      "read": 1.7,
+      "reader_pick": 0.0,
+      "voice": 20.5
+     }
+    },
+    {
+     "engine": "match",
+     "flags": [],
+     "reader": "bm_fable",
+     "seconds": 3.8,
+     "state": "good",
+     "timing": {
+      "check": 3.8,
+      "finish": 3.4,
+      "read": 1.8,
+      "reader_pick": 0.0,
+      "voice": 3.4
+     }
+    },
+    {
+     "engine": "match",
+     "flags": [],
+     "reader": "bm_fable",
+     "seconds": 7.4,
+     "state": "good",
+     "timing": {
+      "check": 7.4,
+      "finish": 6.6,
+      "read": 3.5,
+      "reader_pick": 0.0,
+      "voice": 6.5
+     }
+    }
+   ],
+   "step": "rebuild_match",
+   "t": 450.4
+  },
+  {
+   "seconds": 67.1,
+   "reader": {
+    "accent": "American",
+    "pitch": 119.0,
+    "voice": "Puck (male)"
+   },
+   "settings_reader": "auto",
+   "checks": [
+    {
+     "engine": "natural",
+     "flags": [],
+     "reader": "am_puck",
+     "seconds": 3.2,
+     "state": "good",
+     "timing": {
+      "check": 37.0,
+      "finish": 36.6,
+      "read": 21.0,
+      "reader_pick": 19.3,
+      "voice": 36.6
+     }
+    },
+    {
+     "engine": "natural",
+     "flags": [],
+     "reader": "am_puck",
+     "seconds": 7.7,
+     "state": "good",
+     "timing": {
+      "check": 29.9,
+      "finish": 29.1,
+      "read": 3.7,
+      "reader_pick": 0.0,
+      "voice": 29.0
+     }
+    }
+   ],
+   "step": "rebuild_american",
+   "t": 517.5
+  },
+  {
+   "seconds": 129.3,
+   "export": {
+    "file": "C:\\Users\\runneradmin\\AppData\\Local\\Glib\\projects\\no-recording-20261208-190132\\No recording.wav",
+    "lufs": -16.5,
+    "minutes": 0.47,
+    "name": "No recording.wav",
+    "skipped": [],
+    "true_peak": -1.0,
+    "used": {
+     "polished": 0,
+     "raw": 0,
+     "rebuilt": 7
+    }
+   },
+   "checks": [
+    "good",
+    "good",
+    "listen",
+    "good",
+    "good",
+    "good",
+    "good"
+   ],
+   "step": "autoread",
+   "t": 646.9
+  },
+  {
+   "seconds": 18,
+   "ready": true,
+   "step": "engines_highest",
+   "t": 665.1
+  },
+  {
+   "seconds": 136.1,
+   "step": "rebuild_highest",
+   "t": 801.1
+  },
+  {
+   "step": "done",
+   "t": 801.2
+  }
+ ],
+ "started": 1796755975.0339484
+}

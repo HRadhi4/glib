@@ -1,0 +1,547 @@
+warning: unused field `license-file` in `workspace.package`
+ --> Cargo.toml:8:1
+  |
+8 | license-file = "LICENSE.md"
+  | ^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.license-file`
+warning: unused field `authors` in `workspace.package`
+ --> Cargo.toml:9:1
+  |
+9 | authors = ["HRadhi4"]
+  | ^^^^^^^
+  |
+help: consider removing the field `workspace.package.authors`
+warning: workspace (manifest) generated 2 warnings
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded block-buffer v0.12.2
+  Downloaded itoa v1.0.19
+  Downloaded adler2 v2.0.1
+  Downloaded crypto-common v0.1.7
+  Downloaded base64 v0.22.1
+  Downloaded cipher v0.5.2
+  Downloaded getrandom v0.4.4
+  Downloaded fancy-regex v0.13.0
+  Downloaded icu_collections v2.4.0
+  Downloaded block-buffer v0.10.4
+  Downloaded cpal v0.16.0
+  Downloaded bumpalo v3.20.4
+  Downloaded dasp_sample v0.11.0
+  Downloaded zerotrie v0.2.5
+  Downloaded bitflags v2.13.2
+  Downloaded crossbeam-channel v0.5.17
+  Downloaded bytemuck v1.25.2
+  Downloaded bzip2 v0.4.4
+  Downloaded cmov v0.5.4
+  Downloaded cmake v0.1.58
+  Downloaded symphonia-format-ogg v0.6.1
+  Downloaded toml_edit v0.25.21+spec-1.1.0
+  Downloaded proc-macro-crate v3.5.0
+  Downloaded ureq-proto v0.7.2
+  Downloaded thiserror-impl v2.0.21
+  Downloaded windows-link v0.2.1
+  Downloaded serde_spanned v1.1.3
+  Downloaded symphonia-bundle-mp3 v0.6.1
+  Downloaded symphonia-bundle-flac v0.6.1
+  Downloaded sherpa-onnx v2.0.3
+  Downloaded filetime v0.2.30
+  Downloaded winnow v1.0.5
+  Downloaded percent-encoding v2.3.2
+  Downloaded libbz2-rs-sys v0.2.7
+  Downloaded generic-array v0.14.7
+  Downloaded mime_guess v2.0.5
+  Downloaded waken_snowball v0.1.0
+  Downloaded ascii v1.1.0
+  Downloaded base64 v0.23.1
+  Downloaded dunce v1.0.5
+  Downloaded icu_properties v2.4.0
+  Downloaded ring v0.17.14
+  Downloaded syn v3.0.10
+  Downloaded icu_normalizer v2.4.0
+  Downloaded lzma-rust2 v0.25.0
+  Downloaded synstructure v0.14.0
+  Downloaded symphonia-format-riff v0.6.1
+  Downloaded getrandom v0.2.17
+  Downloaded pkg-config v0.3.34
+  Downloaded utf8-zero v0.8.1
+  Downloaded serde_derive v1.0.229
+  Downloaded symphonia-codec-vorbis v0.6.1
+  Downloaded zerovec v0.11.9
+  Downloaded bit-vec v0.6.3
+  Downloaded bytes v1.12.2
+  Downloaded syn v2.0.119
+  Downloaded aes v0.9.4
+  Downloaded unicode-segmentation v1.13.3
+  Downloaded zerovec-derive v0.11.7
+  Downloaded thiserror v2.0.21
+  Downloaded rustls v0.23.48
+  Downloaded symphonia v0.6.1
+  Downloaded find-msvc-tools v0.1.17
+  Downloaded libloading v0.9.1
+  Downloaded ndarray v0.17.2
+  Downloaded num-conv v0.2.2
+  Downloaded ort v2.0.0-rc.15
+  Downloaded rustls-platform-verifier v0.7.1
+  Downloaded hmac v0.13.0
+  Downloaded const-oid v0.10.3
+  Downloaded symphonia-format-isomp4 v0.6.1
+  Downloaded crc32fast v1.5.6
+  Downloaded cfg-if v1.0.5
+  Downloaded num_enum_derive v0.7.6
+  Downloaded webpki-roots v0.26.11
+  Downloaded deranged v0.5.9
+  Downloaded proc-macro2 v1.0.107
+  Downloaded tinyvec v1.13.3
+  Downloaded windows-core v0.54.0
+  Downloaded version_check v0.9.5
+  Downloaded webpki-roots v1.0.12
+  Downloaded symphonia-codec-aac v0.6.1
+  Downloaded windows-result v0.1.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded zeroize_derive v1.5.0
+  Downloaded symphonia-core v0.6.1
+  Downloaded time-core v0.1.9
+  Downloaded unicase v2.10.0
+  Downloaded zeroize v1.9.2
+  Downloaded rustversion v1.0.23
+  Downloaded time v0.3.55
+  Downloaded unicode-ident v1.0.27
+  Downloaded yoke v0.8.4
+  Downloaded pin-project-lite v0.2.19
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded unicode-normalization v0.1.26
+  Downloaded serde v1.0.229
+  Downloaded typenum v1.20.1
+  Downloaded cpufeatures v0.2.17
+  Downloaded smallvec v1.16.6
+  Downloaded thread-tree v0.3.3
+  Downloaded toml v1.2.3+spec-1.1.0
+  Downloaded sha1 v0.11.0
+  Downloaded tinystr v0.8.5
+  Downloaded toml_datetime v1.1.3+spec-1.1.0
+  Downloaded utf8_iter v1.1.0
+  Downloaded quote v1.0.47
+  Downloaded windows-targets v0.52.6
+  Downloaded powerfmt v0.2.1
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded sha2 v0.10.9
+  Downloaded ureq v2.12.1
+  Downloaded winresource v0.1.34
+  Downloaded tracing-core v0.1.36
+  Downloaded zopfli v0.8.4
+  Downloaded windows_x86_64_msvc v0.52.6
+  Downloaded utf_types v1.0.0
+  Downloaded rawpointer v0.2.1
+  Downloaded strsim v0.11.1
+  Downloaded symphonia-common v0.6.1
+  Downloaded toml_parser v1.1.7+spec-1.1.0
+  Downloaded toml_writer v1.2.0+spec-1.1.0
+  Downloaded zip v9.9.0
+  Downloaded regex-syntax v0.8.12
+  Downloaded ureq v3.6.0
+  Downloaded zstd v0.14.5
+  Downloaded autocfg v1.5.1
+  Downloaded fs_extra v1.3.0
+  Downloaded strum_macros v0.27.2
+  Downloaded windows-sys v0.61.2
+  Downloaded chunked_transfer v1.5.0
+  Downloaded equivalent v1.0.3
+  Downloaded num_cpus v1.17.0
+  Downloaded inout v0.2.6
+  Downloaded untrusted v0.9.0
+  Downloaded zmij v1.0.23
+  Downloaded serde_core v1.0.229
+  Downloaded ort-sys v2.0.0-rc.15
+  Downloaded tracing v0.1.44
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded tiny_http v0.12.0
+  Downloaded shlex v2.0.1
+  Downloaded url v2.5.9
+  Downloaded ppmd-rust v1.5.2
+  Downloaded bit-set v0.5.3
+  Downloaded symphonia-metadata v0.6.1
+  Downloaded heck v0.5.0
+  Downloaded cpufeatures v0.3.1
+  Downloaded idna_adapter v1.2.2
+  Downloaded subtle v2.6.1
+  Downloaded zerofrom v0.1.8
+  Downloaded bzip2-sys v0.1.13+1.0.8
+  Downloaded extended v0.1.0
+  Downloaded lazy_static v1.5.1
+  Downloaded potential_utf v0.1.6
+  Downloaded strum v0.27.2
+  Downloaded deflate64 v0.1.12
+  Downloaded digest v0.10.7
+  Downloaded digest v0.11.3
+  Downloaded num-complex v0.4.6
+  Downloaded num_enum v0.7.6
+  Downloaded displaydoc v0.2.7
+  Downloaded constant_time_eq v0.6.2
+  Downloaded language-tokenizer v0.1.0
+  Downloaded num2words v0.4.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded num-integer v0.1.47
+  Downloaded cpubits v0.1.1
+  Downloaded form_urlencoded v1.2.3
+  Downloaded hybrid-array v0.4.15
+  Downloaded bzip2 v0.6.1
+  Downloaded sha2 v0.11.3
+  Downloaded num-traits v0.2.19
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded hound v3.5.1
+  Downloaded httparse v1.10.1
+  Downloaded ctutils v0.4.9
+  Downloaded mime v0.3.18
+  Downloaded icu_provider v2.4.0
+  Downloaded litemap v0.8.3
+  Downloaded pbkdf2 v0.13.0
+  Downloaded matrixmultiply v0.3.11
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded miniz_oxide v0.9.1
+  Downloaded zstd-safe v8.4.0
+  Downloaded flate2 v1.1.11
+  Downloaded regex-lite v0.1.9
+  Downloaded memchr v2.8.4
+  Downloaded icu_locale_core v2.4.0
+  Downloaded indexmap v2.14.2
+  Downloaded http v1.6.0
+  Downloaded serde_json v1.0.157
+  Downloaded cc v1.13.0
+  Downloaded idna v1.1.0
+  Downloaded log v0.4.35
+  Downloaded zlib-rs v0.6.9
+  Downloaded aho-corasick v1.1.5
+  Downloaded icu_properties_data v2.4.0
+  Downloaded regex-automata v0.4.19
+  Downloaded jobserver v0.1.35
+  Downloaded hashbrown v0.17.2
+  Downloaded aws-lc-rs v1.19.0
+  Downloaded libc v0.2.191
+  Downloaded symphonia-codec-pcm v0.6.1
+  Downloaded regex v1.13.2
+  Downloaded tar v0.4.46
+  Downloaded sherpa-onnx-sys v2.0.3
+  Downloaded httpdate v1.0.3
+  Downloaded writeable v0.6.4
+  Downloaded rustls-webpki v0.103.17
+  Downloaded typed-path v0.13.0
+  Downloaded crypto-common v0.2.2
+  Downloaded once_cell v1.21.4
+  Downloaded zstd-sys v2.2.0+zstd.1.6.0
+  Downloaded windows v0.54.0
+  Downloaded misaki-rs v0.11.0
+  Downloaded aws-lc-sys v0.47.0
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.4
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling autocfg v1.5.1
+   Compiling log v0.4.35
+   Compiling num-traits v0.2.19
+   Compiling jobserver v0.1.35
+   Compiling stable_deref_trait v1.2.1
+   Compiling cc v1.13.0
+   Compiling typenum v1.20.1
+   Compiling hybrid-array v0.4.15
+   Compiling rustversion v1.0.23
+   Compiling pkg-config v0.3.34
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling num-complex v0.4.6
+   Compiling crc32fast v1.5.6
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.2.2
+   Compiling smallvec v1.16.6
+   Compiling synstructure v0.14.0
+   Compiling lazy_static v1.5.1
+   Compiling hashbrown v0.17.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling zeroize_derive v1.5.0
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zeroize v1.9.2
+   Compiling cmov v0.5.4
+   Compiling zerovec v0.11.9
+   Compiling utf_types v1.0.0
+   Compiling bytemuck v1.25.2
+   Compiling tinystr v0.8.5
+   Compiling equivalent v1.0.3
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling bitflags v2.13.2
+   Compiling indexmap v2.14.2
+   Compiling icu_locale_core v2.4.0
+   Compiling ctutils v0.4.9
+   Compiling symphonia-core v0.6.1
+   Compiling potential_utf v0.1.6
+   Compiling block-buffer v0.12.2
+   Compiling utf8_iter v1.1.0
+   Compiling zerotrie v0.2.5
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling winnow v1.0.5
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling constant_time_eq v0.6.2
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling zstd-sys v2.2.0+zstd.1.6.0
+   Compiling ring v0.17.14
+   Compiling cmake v0.1.58
+   Compiling dunce v1.0.5
+   Compiling fs_extra v1.3.0
+   Compiling version_check v0.9.5
+   Compiling filetime v0.2.30
+   Compiling aws-lc-sys v0.47.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling regex-lite v0.1.9
+   Compiling simd-adler32 v0.3.10
+   Compiling cpufeatures v0.3.1
+   Compiling symphonia-metadata v0.6.1
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling getrandom v0.2.17
+   Compiling adler2 v2.0.1
+   Compiling zstd-safe v8.4.0
+   Compiling memchr v2.8.4
+   Compiling untrusted v0.9.0
+   Compiling miniz_oxide v0.9.1
+   Compiling idna_adapter v1.2.2
+   Compiling bzip2-sys v0.1.13+1.0.8
+   Compiling inout v0.2.6
+   Compiling rustls v0.23.48
+   Compiling zlib-rs v0.6.9
+   Compiling percent-encoding v2.3.2
+   Compiling libc v0.2.191
+   Compiling crossbeam-utils v0.8.23
+   Compiling aws-lc-rs v1.19.0
+   Compiling form_urlencoded v1.2.3
+   Compiling flate2 v1.1.11
+   Compiling cipher v0.5.2
+   Compiling idna v1.1.0
+   Compiling rustls-webpki v0.103.17
+   Compiling symphonia-common v0.6.1
+   Compiling sha2 v0.11.3
+   Compiling webpki-roots v1.0.12
+   Compiling generic-array v0.14.7
+   Compiling hmac v0.13.0
+   Compiling deranged v0.5.9
+   Compiling windows-link v0.2.1
+   Compiling itoa v1.0.19
+   Compiling subtle v2.6.1
+   Compiling bumpalo v3.20.4
+   Compiling powerfmt v0.2.1
+   Compiling once_cell v1.21.4
+   Compiling cpubits v0.1.1
+   Compiling libbz2-rs-sys v0.2.7
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling bzip2 v0.6.1
+   Compiling time v0.3.55
+   Compiling aes v0.9.4
+   Compiling zopfli v0.8.4
+   Compiling windows-sys v0.61.2
+   Compiling pbkdf2 v0.13.0
+   Compiling lzma-rust2 v0.25.0
+   Compiling webpki-roots v0.26.11
+   Compiling url v2.5.9
+   Compiling zstd v0.14.5
+   Compiling sha1 v0.11.0
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling zmij v1.0.23
+   Compiling typed-path v0.13.0
+   Compiling deflate64 v0.1.12
+   Compiling ppmd-rust v1.5.2
+   Compiling base64 v0.22.1
+   Compiling ureq v2.12.1
+   Compiling zip v9.9.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling crossbeam-channel v0.5.17
+   Compiling bzip2 v0.4.4
+   Compiling tar v0.4.46
+   Compiling aho-corasick v1.1.5
+   Compiling matrixmultiply v0.3.11
+   Compiling serde_json v1.0.157
+   Compiling httparse v1.10.1
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling heck v0.5.0
+   Compiling strum_macros v0.27.2
+   Compiling sherpa-onnx-sys v2.0.3
+   Compiling regex-automata v0.4.19
+   Compiling windows-targets v0.52.6
+   Compiling thread-tree v0.3.3
+   Compiling num_enum_derive v0.7.6
+   Compiling serde_spanned v1.1.3
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bit-vec v0.6.3
+   Compiling bytes v1.12.2
+   Compiling num_cpus v1.17.0
+   Compiling ort-sys v2.0.0-rc.15
+   Compiling unicase v2.10.0
+   Compiling tinyvec v1.13.3
+   Compiling rawpointer v0.2.1
+   Compiling unicode-normalization v0.1.26
+   Compiling http v1.6.0
+   Compiling mime_guess v2.0.5
+   Compiling bit-set v0.5.3
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling num_enum v0.7.6
+   Compiling windows-result v0.1.2
+   Compiling strum v0.27.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling num-integer v0.1.47
+   Compiling unicode-segmentation v1.13.3
+   Compiling waken_snowball v0.1.0
+   Compiling extended v0.1.0
+   Compiling strsim v0.11.1
+   Compiling base64 v0.23.1
+   Compiling ureq-proto v0.7.2
+   Compiling language-tokenizer v0.1.0
+   Compiling symphonia-format-riff v0.6.1
+   Compiling ndarray v0.17.2
+   Compiling digest v0.10.7
+   Compiling windows-core v0.54.0
+   Compiling winresource v0.1.34
+   Compiling fancy-regex v0.13.0
+   Compiling regex v1.13.2
+   Compiling libloading v0.9.1
+   Compiling symphonia-format-isomp4 v0.6.1
+   Compiling symphonia-bundle-flac v0.6.1
+   Compiling symphonia-codec-aac v0.6.1
+   Compiling symphonia-format-ogg v0.6.1
+   Compiling symphonia-codec-vorbis v0.6.1
+   Compiling symphonia-bundle-mp3 v0.6.1
+   Compiling symphonia-codec-pcm v0.6.1
+   Compiling mime v0.3.18
+   Compiling num2words v0.4.1
+   Compiling cpufeatures v0.2.17
+   Compiling cpal v0.16.0
+   Compiling utf8-zero v0.8.1
+   Compiling misaki-rs v0.11.0
+   Compiling sha2 v0.10.9
+   Compiling symphonia v0.6.1
+   Compiling ort v2.0.0-rc.15
+   Compiling windows v0.54.0
+   Compiling glib v0.3.0 (D:\a\glib\glib\crates\app)
+   Compiling sherpa-onnx v2.0.3
+   Compiling dasp_sample v0.11.0
+   Compiling httpdate v1.0.3
+   Compiling chunked_transfer v1.5.0
+   Compiling ascii v1.1.0
+   Compiling hound v3.5.1
+   Compiling tiny_http v0.12.0
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v3.6.0
+   Compiling glib-core v0.3.0 (D:\a\glib\glib\crates\core)
+    Finished `release` profile [optimized] target(s) in 4m 41s
+warning: unused field `license-file` in `workspace.package`
+ --> Cargo.toml:8:1
+  |
+8 | license-file = "LICENSE.md"
+  | ^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.license-file`
+warning: unused field `authors` in `workspace.package`
+ --> Cargo.toml:9:1
+  |
+9 | authors = ["HRadhi4"]
+  | ^^^^^^^
+  |
+help: consider removing the field `workspace.package.authors`
+warning: workspace (manifest) generated 2 warnings
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling num_enum_derive v0.7.6
+   Compiling num_enum v0.7.6
+   Compiling language-tokenizer v0.1.0
+   Compiling misaki-rs v0.11.0
+   Compiling glib-core v0.3.0 (D:\a\glib\glib\crates\core)
+warning: unused dependency `mime_guess`
+  --> crates\core\Cargo.toml:30:1
+   |
+30 | mime_guess = "2"
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `mime_guess`
+warning: `glib-core` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2m 24s
+     Running unittests src\lib.rs (target\release\build\glib-core/e43e78b13aa086ca\out\glib_core-e43e78b13aa086ca.exe)
+
+running 9 tests
+test dsp::tests::highpass_removes_rumble ... ok
+test dsp::tests::resample_keeps_tone_and_length ... ok
+test align::tests::cuts_are_timed ... ok
+test align::tests::behaviour_matches_the_earlier_glib ... ok
+test master::tests::lufs_of_reference_tone ... ok
+test store::tests::splits_sentences_and_titles ... ok
+test tts::tests::units_and_ranges_are_spoken ... ok
+test master::tests::finish_hits_target_and_ceiling ... ok
+test g2p::tests::unusual_words_get_a_pronunciation ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+   Doc-tests glib_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+
+Preprocessing
+{"version": "0.3.0", "port": 8757, "data_folder": "C:\\Users\\runneradmin\\AppData\\Local\\Glib", "engines": {"items": [{"about": "Listens to your recording and compares it with the script", "mb": 630, "name": "listener", "ready": false}, {"about": "Removes background noise at full studio quality", "mb": 11, "name": "denoiser", "ready": false}, {"about": "Reader used by Rebuild (British and American voices)", "mb": 310, "name": "reader", "ready": false}, {"about": "Reader voices", "mb": 27, "name": "reader_voices", "ready": false}, {"about": "Learns your voice", "mb": 216, "name": "converter_enc", "ready": false}, {"about": "Speaks in your voice", "mb": 252, "name": "converter_dec", "ready": false}, {"about": "Learns the details of your voice", "mb": 355, "name": "match_encoder", "ready": false}, {"about": "Rebuilds your voice from those details", "mb": 66, "name": "match_vocoder", "ready": false}], "missing_mb": 1867, "polish_ready": false, "progress": {"current": null, "done_mb": 0, "error": null, "running": false, "total_mb": 0}, "rebuild_ready": false}, "step": "app_up", "t": 0.1}
+{"hello": {"app": "glib", "version": "0.3.0"}, "step": "second_launch_check", "t": 0.1}
+{"seconds": 48, "ready": true, "error": null, "polish_ready": true, "step": "engines", "t": 48.6}
+{"n": 1, "minutes": 0.23, "check": {"level": -25.8, "snr": 24.8, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 59.4}
+{"n": 2, "minutes": 0.5, "check": {"level": -25.7, "snr": 24.9, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 69.5}
+{"n": 3, "minutes": 0.74, "check": {"level": -25.2, "snr": 25.5, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 78.8}
+{"n": 4, "minutes": 0.99, "check": {"level": -25.5, "snr": 25.0, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 87.9}
+{"n": 5, "minutes": 1.23, "check": {"level": -25.5, "snr": 25.1, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 97.8}
+{"n": 6, "minutes": 1.46, "check": {"level": -25.6, "snr": 25.0, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 107.1}
+{"n": 7, "minutes": 1.68, "check": {"level": -25.8, "snr": 24.8, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 115.9}
+{"n": 8, "minutes": 1.95, "check": {"level": -25.7, "snr": 24.9, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 125.9}
+{"n": 9, "minutes": 2.2, "check": {"level": -25.2, "snr": 25.4, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 135.3}
+{"n": 10, "minutes": 2.44, "check": {"level": -25.6, "snr": 25.0, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 144.4}
+{"n": 11, "minutes": 2.68, "check": {"level": -25.5, "snr": 25.1, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 153.7}
+{"n": 12, "minutes": 2.91, "check": {"level": -25.6, "snr": 24.9, "text": "Good. A little background noise.", "verdict": "ok"}, "step": "voice_sample", "t": 162.4}
+{"line": 1, "state": "good", "slips_removed": 0, "pause_removed": 1.0, "flags": [], "lufs": -16.3, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 2, "state": "good", "slips_removed": 1, "pause_removed": 0.9, "flags": [], "lufs": -16.6, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 3, "state": "good", "slips_removed": 2, "pause_removed": 0.9, "flags": [], "lufs": -16.6, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 4, "state": "good", "slips_removed": 0, "pause_removed": 1.0, "flags": [], "lufs": -17.4, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 5, "state": "check", "slips_removed": 0, "pause_removed": 1.0, "flags": ["Wrong word: said \u201cfifty\u201d, script says \u201c40\u201d"], "lufs": -16.7, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 6, "state": "good", "slips_removed": 0, "pause_removed": 0.8, "flags": [], "lufs": -16.7, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"line": 7, "state": "good", "slips_removed": 1, "pause_removed": 0.9, "flags": [], "lufs": -16.8, "true_peak": -1.0, "step": "polish", "t": 194.8}
+{"seconds": 32, "step": "polish_total", "t": 194.8}
+{"line": 1, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 1.9, "state": "good", "timing": {"check": 102.8, "finish": 102.5, "read": 19.9, "reader_pick": 18.6, "voice": 102.5}}, "step": "rebuild", "t": 416.6}
+{"line": 2, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 3.3, "state": "good", "timing": {"check": 18.3, "finish": 17.9, "read": 1.8, "reader_pick": 0.0, "voice": 17.9}}, "step": "rebuild", "t": 416.6}
+{"line": 3, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 3.2, "state": "good", "timing": {"check": 17.9, "finish": 17.6, "read": 1.7, "reader_pick": 0.0, "voice": 17.5}}, "step": "rebuild", "t": 416.6}
+{"line": 4, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 3.3, "state": "good", "timing": {"check": 18.1, "finish": 17.7, "read": 1.8, "reader_pick": 0.0, "voice": 17.6}}, "step": "rebuild", "t": 416.6}
+{"line": 5, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 4.0, "state": "good", "timing": {"check": 20.0, "finish": 19.6, "read": 2.0, "reader_pick": 0.0, "voice": 19.5}}, "step": "rebuild", "t": 416.6}
+{"line": 6, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 7.3, "state": "good", "timing": {"check": 29.0, "finish": 28.2, "read": 3.5, "reader_pick": 0.0, "voice": 28.1}}, "step": "rebuild", "t": 416.6}
+{"line": 7, "check": {"engine": "natural", "flags": [], "reader": "bm_fable", "seconds": 1.9, "state": "good", "timing": {"check": 14.9, "finish": 14.7, "read": 1.2, "reader_pick": 0.0, "voice": 14.7}}, "step": "rebuild", "t": 416.6}
+{"seconds": 221.8, "audio_seconds": 24.9, "seconds_per_audio_second": 8.91, "reader": {"accent": "British", "pitch": 119.0, "voice": "Fable (male)"}, "step": "rebuild_total", "t": 416.6}
+{"result": {"file": "C:\\Users\\runneradmin\\AppData\\Local\\Glib\\projects\\smoke-test-20261208-185537\\Smoke test.wav", "lufs": -16.3, "minutes": 0.53, "name": "Smoke test.wav", "skipped": [], "true_peak": -1.0, "used": {"polished": 6, "raw": 0, "rebuilt": 1}}, "step": "export", "t": 417.6}
+{"seconds": 32.6, "checks": [{"engine": "match", "flags": [], "reader": "bm_fable", "seconds": 3.8, "state": "good", "timing": {"check": 21.0, "finish": 20.6, "read": 1.7, "reader_pick": 0.0, "voice": 20.5}}, {"engine": "match", "flags": [], "reader": "bm_fable", "seconds": 3.8, "state": "good", "timing": {"check": 3.8, "finish": 3.4, "read": 1.8, "reader_pick": 0.0, "voice": 3.4}}, {"engine": "match", "flags": [], "reader": "bm_fable", "seconds": 7.4, "state": "good", "timing": {"check": 7.4, "finish": 6.6, "read": 3.5, "reader_pick": 0.0, "voice": 6.5}}], "step": "rebuild_match", "t": 450.4}
+{"seconds": 67.1, "reader": {"accent": "American", "pitch": 119.0, "voice": "Puck (male)"}, "settings_reader": "auto", "checks": [{"engine": "natural", "flags": [], "reader": "am_puck", "seconds": 3.2, "state": "good", "timing": {"check": 37.0, "finish": 36.6, "read": 21.0, "reader_pick": 19.3, "voice": 36.6}}, {"engine": "natural", "flags": [], "reader": "am_puck", "seconds": 7.7, "state": "good", "timing": {"check": 29.9, "finish": 29.1, "read": 3.7, "reader_pick": 0.0, "voice": 29.0}}], "step": "rebuild_american", "t": 517.5}
+{"seconds": 129.3, "export": {"file": "C:\\Users\\runneradmin\\AppData\\Local\\Glib\\projects\\no-recording-20261208-190132\\No recording.wav", "lufs": -16.5, "minutes": 0.47, "name": "No recording.wav", "skipped": [], "true_peak": -1.0, "used": {"polished": 0, "raw": 0, "rebuilt": 7}}, "checks": ["good", "good", "listen", "good", "good", "good", "good"], "step": "autoread", "t": 646.9}
+{"seconds": 18, "ready": true, "step": "engines_highest", "t": 665.1}
+{"seconds": 136.1, "step": "rebuild_highest", "t": 801.1}
+{"step": "done", "t": 801.2}
