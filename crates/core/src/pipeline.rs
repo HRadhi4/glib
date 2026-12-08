@@ -171,11 +171,17 @@ pub fn rebuild(pid: &str, idx: usize, note: Note) -> Result<Value> {
     let p = io(store::load(pid))?;
     let text = p["lines"][idx]["text"].as_str().unwrap_or_default().to_string();
     note("Reading the line");
+    let clock = std::time::Instant::now();
+    let mut timing = Map::new();
+    let mut lap = |k: &str| { timing.insert(k.into(), json!((clock.elapsed().as_secs_f64() * 10.0).round() / 10.0)); };
     let reader = vc::pick_reader(&s);
+    lap("reader_pick");
     let r = tts::read_aloud(&text, &s, Some(&reader))?;
+    lap("read");
     let engine = vc::engine_for(&s);
     note("Speaking it in your voice");
     let (y, sr2) = vc::convert(&r.audio, r.sr, &s, note)?;
+    lap("voice");
     let y = dsp::resample(&y, sr2, SR);
     let (y, _) = audio::tighten(&y, SR, 1.2, 0.6);
     note("Finishing the sound");
@@ -183,7 +189,9 @@ pub fn rebuild(pid: &str, idx: usize, note: Note) -> Result<Value> {
     audio::fade_edges(&mut y, SR, 8.0);
     audio::write(&store::wav(pid, idx, "rebuilt"), &y, SR, 24)?;
     note("Checking the result against the script");
+    lap("finish");
     let rv = hear(&y, &tts::spoken_text(&text, &[], s.accent() == "american"), &s)?;
+    lap("check");
     // a second listen can mishear a perfectly good word, so these are "have a listen" notes, never blockers
     let mut flags: Vec<Value> = rv.flags.iter().filter(|f| matches!(f.kind.as_str(), "wrong" | "missing" | "near")).map(|f| json!({
         "kind": f.kind, "hard": false,
@@ -196,7 +204,7 @@ pub fn rebuild(pid: &str, idx: usize, note: Note) -> Result<Value> {
     }
     let state = if flags.is_empty() { "good" } else { "listen" };
     let check = json!({"flags": flags, "state": state, "seconds": r1(y.len() as f32 / SR as f32),
-                       "engine": engine, "reader": reader});
+                       "engine": engine, "reader": reader, "timing": timing});
     io(store::update_line(pid, idx, obj(json!({"check": check}))))
 }
 

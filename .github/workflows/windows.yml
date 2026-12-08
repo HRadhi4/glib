@@ -54,6 +54,7 @@ jobs:
           Copy-Item crates\core\assets\LICENSE-g2p_en.txt build\app\
           "Glib is installed in this folder. Your recordings are in %LOCALAPPDATA%\Glib." | Set-Content build\app\installed.flag
           Copy-Item LICENSE.md build\license.txt
+          "onnxruntime.dll version: " + (Get-Item build\app\onnxruntime.dll).VersionInfo.FileVersion | Tee-Object -Append -FilePath build-info.txt
           Get-ChildItem build\app | ForEach-Object { "{0} {1:N1} MB" -f $_.Name, ($_.Length / 1MB) } | Tee-Object -Append -FilePath build-info.txt
 
       - name: Build the installer
