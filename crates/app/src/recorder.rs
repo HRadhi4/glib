@@ -35,16 +35,16 @@ fn feed(data: &[f32], ch: usize, buf: &Arc<Mutex<Vec<f32>>>, meter: &Arc<Mutex<(
     let rms = (mono.iter().map(|v| v * v).sum::<f32>() / mono.len() as f32).sqrt();
     let pk = mono.iter().fold(0f32, |m, v| m.max(v.abs()));
     {
-        let mut m = meter.lock().unwrap();
+        let mut m = meter.lock().unwrap_or_else(|e| e.into_inner());
         m.0 = rms;
         m.1 = m.1.max(pk);
     }
-    buf.lock().unwrap().extend(mono);
+    buf.lock().unwrap_or_else(|e| e.into_inner()).extend(mono);
 }
 
 /// Start recording. `target` says what the take is for (a line or a voice sample).
 pub fn start(target: Value, device: Option<String>) -> Result<(), String> {
-    let mut g = LIVE.lock().unwrap();
+    let mut g = LIVE.lock().unwrap_or_else(|e| e.into_inner());
     if g.is_some() {
         return Err("Already recording.".into());
     }
@@ -97,30 +97,36 @@ pub fn start(target: Value, device: Option<String>) -> Result<(), String> {
         }
         let _ = done_tx.send(());
     });
-    ready_rx.recv().map_err(|e| e.to_string())??;
+    match ready_rx.recv_timeout(std::time::Duration::from_secs(8)) {
+        Ok(r) => r?,
+        Err(_) => {
+            let _ = stop_tx.send(()); // let go of the microphone if it ever wakes up
+            return Err("the microphone did not respond".into());
+        }
+    }
     *g = Some(Live { stop: stop_tx, done: done_rx, buf, meter, sr, target });
     Ok(())
 }
 
 /// Stop recording; returns the take at 48 kHz and what it was for.
 pub fn stop() -> Result<(Vec<f32>, Value), String> {
-    let live = LIVE.lock().unwrap().take().ok_or("Not recording.")?;
+    let live = LIVE.lock().unwrap_or_else(|e| e.into_inner()).take().ok_or("Not recording.")?;
     let _ = live.stop.send(());
     let _ = live.done.recv_timeout(std::time::Duration::from_secs(3));
-    let x = std::mem::take(&mut *live.buf.lock().unwrap());
+    let x = std::mem::take(&mut *live.buf.lock().unwrap_or_else(|e| e.into_inner()));
     Ok((glib_core::dsp::resample(&x, live.sr, glib_core::config::SR), live.target))
 }
 
 pub fn on() -> bool {
-    LIVE.lock().unwrap().is_some()
+    LIVE.lock().unwrap_or_else(|e| e.into_inner()).is_some()
 }
 
 pub fn status() -> Value {
-    let g = LIVE.lock().unwrap();
+    let g = LIVE.lock().unwrap_or_else(|e| e.into_inner());
     match g.as_ref() {
         Some(l) => {
-            let (level, peak) = *l.meter.lock().unwrap();
-            let secs = l.buf.lock().unwrap().len() as f64 / l.sr as f64;
+            let (level, peak) = *l.meter.lock().unwrap_or_else(|e| e.into_inner());
+            let secs = l.buf.lock().unwrap_or_else(|e| e.into_inner()).len() as f64 / l.sr as f64;
             json!({"on": true, "target": l.target, "level": ((level * 6.0).min(1.0) as f64 * 1000.0).round() / 1000.0,
                    "seconds": (secs * 10.0).round() / 10.0, "too_loud": peak > 0.98})
         }

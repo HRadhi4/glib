@@ -177,7 +177,7 @@ struct Smart {
 impl Fallback for Smart {
     fn phonemize(&self, word: &str) -> Result<String, FallbackError> {
         let w = word.to_lowercase();
-        let note = |how: &str| GUESSED.lock().unwrap().push((word.to_string(), how.to_string()));
+        let note = |how: &str| GUESSED.lock().unwrap_or_else(|e| e.into_inner()).push((word.to_string(), how.to_string()));
         if let Some(p) = known(!self.british, &w) {
             return Ok(p); // known in the other dialect
         }
@@ -210,9 +210,9 @@ fn speaker(british: bool) -> &'static G2P {
 
 /// Phonemes for a sentence, plus the words whose pronunciation had to be guessed.
 pub fn phonemize(text: &str, british: bool) -> (String, Vec<String>) {
-    GUESSED.lock().unwrap().clear();
+    GUESSED.lock().unwrap_or_else(|e| e.into_inner()).clear();
     let ph = speaker(british).g2p(text).map(|(p, _)| p).unwrap_or_default();
-    let mut guessed: Vec<String> = GUESSED.lock().unwrap().drain(..).filter(|(_, how)| how == "guess").map(|(w, _)| w).collect();
+    let mut guessed: Vec<String> = GUESSED.lock().unwrap_or_else(|e| e.into_inner()).drain(..).filter(|(_, how)| how == "guess").map(|(w, _)| w).collect();
     guessed.dedup();
     (ph.replace('\u{2753}', ""), guessed)
 }

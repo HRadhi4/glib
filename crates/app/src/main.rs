@@ -101,7 +101,14 @@ fn open_window(url: &str) {
     }
     log("window: default browser");
     let opener = if cfg!(windows) { ("cmd", vec!["/C", "start", "", url]) } else if cfg!(target_os = "macos") { ("open", vec![url]) } else { ("xdg-open", vec![url]) };
-    let _ = std::process::Command::new(opener.0).args(opener.1).spawn();
+    let mut cmd = std::process::Command::new(opener.0);
+    cmd.args(opener.1);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000); // no console window flashing up
+    }
+    let _ = cmd.spawn();
 }
 
 /// Close quietly once the window has been closed and no work is running. A closing window says
@@ -113,7 +120,7 @@ fn watch() {
         if recorder::on() || jobs::busy() {
             continue;
         }
-        let s = server::SEEN.lock().unwrap();
+        let s = server::SEEN.lock().unwrap_or_else(|e| e.into_inner());
         if !s.ever {
             continue;
         }
@@ -143,7 +150,7 @@ fn run() -> Result<(), String> {
     let server = tiny_http::Server::from_listener(listener, None).map_err(|e| e.to_string())?;
     std::fs::write(port_file(), port.to_string()).map_err(|e| e.to_string())?;
     log(&format!("port {port}"));
-    server::SEEN.lock().unwrap().t = server::now();
+    server::SEEN.lock().unwrap_or_else(|e| e.into_inner()).t = server::now();
     std::thread::spawn(watch);
     open_window(&format!("http://127.0.0.1:{port}/"));
     server::serve(server);

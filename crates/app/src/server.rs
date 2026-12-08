@@ -58,7 +58,7 @@ fn handle(mut req: Request) {
     let mut body = vec![];
     let _ = req.as_reader().read_to_end(&mut body);
     if path.starts_with("/api/") && path != "/api/bye" {
-        let mut s = SEEN.lock().unwrap();
+        let mut s = SEEN.lock().unwrap_or_else(|e| e.into_inner());
         s.t = now();
         s.ever = true;
         s.bye = 0.0;
@@ -122,7 +122,7 @@ fn route(method: &Method, path: &str, query: &str, ctype: &str, body: Vec<u8>) -
             .ok_or(bad(404, "Not found.")),
         (Method::Get, ["api", "hello"]) => Ok(Reply::Json(json!({"app": "glib", "version": env!("CARGO_PKG_VERSION")}))),
         (Method::Post, ["api", "bye"]) => {
-            SEEN.lock().unwrap().bye = now();
+            SEEN.lock().unwrap_or_else(|e| e.into_inner()).bye = now();
             ok()
         }
         (Method::Get, ["api", "state"]) => Ok(Reply::Json(state(&s, param(query, "pid")))),
@@ -229,7 +229,7 @@ fn route(method: &Method, path: &str, query: &str, ctype: &str, body: Vec<u8>) -
             ok()
         }
         (Method::Get, ["api", "projects", pid, "export.wav"]) => {
-            let e = EXPORTS.lock().unwrap().as_ref().and_then(|m| m.get(*pid).cloned()).ok_or(bad(404, "Not found."))?;
+            let e = EXPORTS.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(*pid).cloned()).ok_or(bad(404, "Not found."))?;
             file(std::path::Path::new(e["file"].as_str().unwrap_or("")), "audio/wav", e["name"].as_str().map(String::from))
         }
         (Method::Post, ["api", "open"]) => {
@@ -287,7 +287,7 @@ fn state(s: &config::Settings, pid: &str) -> Value {
         "voice": {"minutes": (vc::voice_minutes() as f64 * 100.0).round() / 100.0, "reader": reader_note(s), "engine": vc::engine_for(s),
                   "match_minutes": vc::MATCH_MINUTES, "samples": samples},
         "recorder": recorder::status(), "projects": store::listing(), "jobs": jobs::list(),
-        "exports": EXPORTS.lock().unwrap().clone().unwrap_or_default(),
+        "exports": EXPORTS.lock().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_default(),
     });
     if !pid.is_empty() {
         out["project"] = match store::load(pid) {
@@ -365,7 +365,7 @@ fn queue_export(pid: &str, label: &str) {
     jobs::submit(&format!("export:{pid}"), label, Box::new(move |note| {
         note("Joining the lines");
         let r = pipeline::export(&p, note)?;
-        EXPORTS.lock().unwrap().get_or_insert_with(Map::new).insert(p.clone(), r);
+        EXPORTS.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Map::new).insert(p.clone(), r);
         Ok(())
     }));
 }

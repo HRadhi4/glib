@@ -359,3 +359,21 @@ pub fn melody(x: &[f32], sr: u32) -> Option<Melody> {
 pub fn seconds(x: &[f32]) -> f32 {
     x.len() as f32 / SR as f32
 }
+
+/// Split long audio into pieces no longer than `longest` seconds, cutting at the quietest moment
+/// between 45% and 100% of that length, so no word is cut in half.
+pub fn pieces(x: &[f32], sr: u32, longest: f32) -> Vec<(usize, usize)> {
+    let n = ((longest * sr as f32) as usize).max(1);
+    let h = (sr / 100).max(1) as usize;
+    let (mut out, mut start) = (vec![], 0);
+    while x.len() - start > n {
+        let (lo, hi) = (start + n * 45 / 100, start + n);
+        let e: Vec<f32> = x[lo..hi].chunks(h).map(|c| c.iter().map(|v| v * v).sum::<f32>()).collect();
+        let k = e.iter().enumerate().skip(1).take(e.len().saturating_sub(2)).min_by(|a, b| a.1.total_cmp(b.1)).map(|(i, _)| i);
+        let cut = k.map(|i| lo + i * h + h / 2).unwrap_or(hi);
+        out.push((start, cut));
+        start = cut;
+    }
+    out.push((start, x.len()));
+    out
+}

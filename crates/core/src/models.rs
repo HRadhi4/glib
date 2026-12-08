@@ -96,7 +96,7 @@ pub static PROGRESS: Mutex<Progress> = Mutex::new(Progress { running: false, cur
 pub fn status(s: &Settings) -> Value {
     let need = needed(s);
     let all = items();
-    let p = PROGRESS.lock().unwrap().clone();
+    let p = PROGRESS.lock().unwrap_or_else(|e| e.into_inner()).clone();
     json!({
         "items": need.iter().map(|n| { let i = all.iter().find(|i| i.name == *n).unwrap(); json!({"name": n, "about": i.about, "mb": i.mb, "ready": have(n)}) }).collect::<Vec<_>>(),
         "polish_ready": have("listener"),
@@ -129,7 +129,7 @@ fn fetch(url: &str, dest: &std::path::Path, label: &str) -> Result<(), String> {
     let start = if resumed { have } else { 0 };
     let total = start + len;
     {
-        let mut p = PROGRESS.lock().unwrap();
+        let mut p = PROGRESS.lock().unwrap_or_else(|e| e.into_inner());
         p.current = Some(label.to_string());
         p.done_mb = start / 1_000_000;
         p.total_mb = total / 1_000_000;
@@ -146,7 +146,7 @@ fn fetch(url: &str, dest: &std::path::Path, label: &str) -> Result<(), String> {
         }
         f.write_all(&buf[..n]).map_err(|e| e.to_string())?;
         got += n as u64;
-        PROGRESS.lock().unwrap().done_mb = got / 1_000_000;
+        PROGRESS.lock().unwrap_or_else(|e| e.into_inner()).done_mb = got / 1_000_000;
     }
     drop(f);
     if len > 0 && got < total {
@@ -179,7 +179,7 @@ fn get(it: &Item) -> Result<(), String> {
         if !archive.exists() {
             fetch(&it.urls[0], &archive, it.about)?;
         }
-        PROGRESS.lock().unwrap().current = Some("Unpacking".into());
+        PROGRESS.lock().unwrap_or_else(|e| e.into_inner()).current = Some("Unpacking".into());
         let f = std::fs::File::open(&archive).map_err(|e| e.to_string())?;
         tar::Archive::new(bzip2::read::BzDecoder::new(f)).unpack(config::models_dir()).map_err(|e| format!("unpacking failed: {e}"))?;
         let _ = std::fs::remove_file(archive);
@@ -197,7 +197,7 @@ fn get(it: &Item) -> Result<(), String> {
             }
             pieces.push(p);
         }
-        PROGRESS.lock().unwrap().current = Some("Checking the download".into());
+        PROGRESS.lock().unwrap_or_else(|e| e.into_inner()).current = Some("Checking the download".into());
         let mut out = std::fs::File::create(&tmp).map_err(|e| e.to_string())?;
         for p in &pieces {
             std::io::copy(&mut std::fs::File::open(p).map_err(|e| e.to_string())?, &mut out).map_err(|e| e.to_string())?;
@@ -218,7 +218,7 @@ fn get(it: &Item) -> Result<(), String> {
 /// Fetch whatever is missing. Safe to call again after an interruption.
 pub fn download_all(only: Option<Vec<&'static str>>) {
     {
-        let mut p = PROGRESS.lock().unwrap();
+        let mut p = PROGRESS.lock().unwrap_or_else(|e| e.into_inner());
         if p.running {
             return;
         }
@@ -234,7 +234,7 @@ pub fn download_all(only: Option<Vec<&'static str>>) {
             }
         }
     }
-    let mut p = PROGRESS.lock().unwrap();
+    let mut p = PROGRESS.lock().unwrap_or_else(|e| e.into_inner());
     p.running = false;
     p.current = None;
     p.error = err;

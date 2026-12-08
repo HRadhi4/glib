@@ -102,15 +102,18 @@ impl Settings {
         }
     }
     pub fn f(&self, k: &str) -> f64 {
-        match self.0.get(k) {
-            Some(Value::Number(n)) => n.as_f64().unwrap_or(0.0),
-            Some(Value::String(s)) => s.parse().unwrap_or(0.0),
-            _ => defaults()[k].as_f64().unwrap_or(0.0),
-        }
+        let d = defaults();
+        let fallback = d[k].as_f64().or_else(|| d[k].as_str().and_then(|s| s.parse().ok())).unwrap_or(0.0);
+        let v = match self.0.get(k) {
+            Some(Value::Number(n)) => n.as_f64(),
+            Some(Value::String(s)) => s.trim().parse().ok(),
+            _ => None,
+        };
+        v.filter(|v: &f64| v.is_finite()).unwrap_or(fallback) // a damaged value never turns into 0
     }
     pub fn accent(&self) -> String { self.str("accent") }
     pub fn threads(&self) -> usize { (self.f("threads") as usize).max(1) }
-    pub fn loudness(&self) -> f32 { self.f("loudness") as f32 }
+    pub fn loudness(&self) -> f32 { (self.f("loudness") as f32).clamp(-30.0, -10.0) }
     pub fn say_as(&self) -> Vec<(String, String)> {
         match self.0.get("say_as") {
             Some(Value::Object(m)) => m.iter().filter_map(|(k, v)| v.as_str().map(|v| (k.clone(), v.to_string()))).collect(),
@@ -148,7 +151,7 @@ pub fn load() -> Settings {
 }
 
 pub fn save(changes: &Map<String, Value>) -> Settings {
-    let _g = LOCK.lock().unwrap();
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut s = load();
     let d = defaults();
     for (k, v) in changes {
@@ -160,6 +163,10 @@ pub fn save(changes: &Map<String, Value>) -> Settings {
     if bv != "auto" && !readers(&s).iter().any(|(k, _)| *k == bv) {
         s.0.insert("base_voice".into(), json!("auto")); // accent changed: pick a matching reader again
     }
-    let _ = std::fs::write(settings_file(), serde_json::to_string_pretty(&s.to_json()).unwrap());
+    // write then swap, so a reader never sees a half-written file (it would fall back to defaults)
+    let tmp = settings_file().with_extension("json.tmp");
+    if std::fs::write(&tmp, serde_json::to_string_pretty(&s.to_json()).unwrap_or_default()).is_ok() {
+        let _ = std::fs::rename(&tmp, settings_file());
+    }
     s
 }

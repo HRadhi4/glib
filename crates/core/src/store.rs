@@ -98,7 +98,7 @@ pub fn create(title: &str, script: &str) -> std::io::Result<Value> {
 
 pub fn load(pid: &str) -> std::io::Result<Value> {
     let text = {
-        let _g = LOCK.lock().unwrap();
+        let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         std::fs::read_to_string(file(pid))?
     };
     let mut p: Value = serde_json::from_str(&text).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
@@ -113,7 +113,7 @@ pub fn load(pid: &str) -> std::io::Result<Value> {
 }
 
 pub fn save(p: &Value) -> std::io::Result<()> {
-    let _g = LOCK.lock().unwrap();
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let mut clean = p.clone();
     if let Some(lines) = clean["lines"].as_array_mut() {
         for l in lines.iter_mut() {
@@ -132,7 +132,7 @@ pub fn save(p: &Value) -> std::io::Result<()> {
 static UPDATE: Mutex<()> = Mutex::new(());
 
 pub fn update_line(pid: &str, idx: usize, changes: Map<String, Value>) -> std::io::Result<Value> {
-    let _g = UPDATE.lock().unwrap();
+    let _g = UPDATE.lock().unwrap_or_else(|e| e.into_inner());
     let mut p = load(pid)?;
     if let Some(l) = p["lines"].get_mut(idx).and_then(|l| l.as_object_mut()) {
         for (k, v) in changes {

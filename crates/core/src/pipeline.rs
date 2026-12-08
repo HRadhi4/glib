@@ -35,6 +35,17 @@ fn merge(spans: &[(f32, f32)]) -> Vec<(f32, f32)> {
     out
 }
 
+fn modified(p: &std::path::Path) -> Option<std::time::SystemTime> {
+    std::fs::metadata(p).and_then(|m| m.modified()).ok()
+}
+
+/// True if the line was re-recorded or its text changed while it was being worked on; the
+/// result is then out of date and is thrown away (a newer job for the line is already queued).
+fn changed(pid: &str, idx: usize, text: &str, raw_time: Option<Option<std::time::SystemTime>>) -> bool {
+    let now = store::load(pid).ok().and_then(|p| p["lines"][idx]["text"].as_str().map(String::from));
+    now.as_deref() != Some(text) || raw_time.map(|t| t != modified(&store::wav(pid, idx, "raw"))).unwrap_or(false)
+}
+
 fn hear(y: &[f32], text: &str, s: &Settings) -> Result<align::Review> {
     Ok(align::review(text, &engines::listen(y, SR, s)?, &s.say_as()))
 }
@@ -109,6 +120,7 @@ pub fn polish(pid: &str, idx: usize, note: Note) -> Result<Value> {
     let s = config::load();
     let p = io(store::load(pid))?;
     let text = p["lines"][idx]["text"].as_str().unwrap_or_default().to_string();
+    let raw_time = modified(&store::wav(pid, idx, "raw"));
     let x = master::rumble_filter(&audio::read(&store::wav(pid, idx, "raw"), SR)?, SR);
     note("Removing background noise");
     let x = engines::denoise(&x, SR, &s.str("denoise"), s.threads())?;
@@ -118,6 +130,9 @@ pub fn polish(pid: &str, idx: usize, note: Note) -> Result<Value> {
         let review = json!({"heard": "", "view": [], "fillers_cut": 0, "repeats_cut": 0, "slips_removed": 0, "pause_removed": 0,
             "flags": [{"kind": "silent", "text": "No speech was heard. Check the microphone and record again.", "hard": true}],
             "state": "check", "flat": false, "melody": null, "seconds": r1(x.len() as f32 / SR as f32)});
+        if changed(pid, idx, &text, Some(raw_time)) {
+            return io(store::load(pid));
+        }
         return io(store::update_line(pid, idx, obj(json!({"review": review}))));
     }
     let first = align::review(&text, &heard, &s.say_as());
@@ -139,6 +154,9 @@ pub fn polish(pid: &str, idx: usize, note: Note) -> Result<Value> {
         fin = check;
     }
     audio::fade_edges(&mut y, SR, 8.0);
+    if changed(pid, idx, &text, Some(raw_time)) {
+        return io(store::load(pid));
+    }
     audio::write(&store::wav(pid, idx, "polished"), &y, SR, 24)?;
 
     let mut flags = serde_json::to_value(&fin.flags).unwrap_or(json!([]));
@@ -187,6 +205,9 @@ pub fn rebuild(pid: &str, idx: usize, note: Note) -> Result<Value> {
     note("Finishing the sound");
     let mut y = master::finish(&y, SR, s.loudness());
     audio::fade_edges(&mut y, SR, 8.0);
+    if changed(pid, idx, &text, None) {
+        return io(store::load(pid));
+    }
     audio::write(&store::wav(pid, idx, "rebuilt"), &y, SR, 24)?;
     note("Checking the result against the script");
     lap("finish");

@@ -119,7 +119,7 @@ fn natural_files(s: &Settings) -> (PathBuf, PathBuf) {
 fn with_natural<T>(s: &Settings, f: impl FnOnce(&mut Natural) -> Result<T>) -> Result<T> {
     let (e, d) = natural_files(s);
     let key = format!("{}|{}", e.display(), d.display());
-    let mut g = NATURAL.lock().unwrap();
+    let mut g = NATURAL.lock().unwrap_or_else(|e| e.into_inner());
     if g.as_ref().map(|n| n.key != key).unwrap_or(true) {
         *g = None;
         *g = Some(Natural { key, enc: engines::session(&e, s.threads())?, dec: engines::session(&d, s.threads())? });
@@ -172,13 +172,13 @@ fn learn_voice(s: &Settings, progress: &dyn Fn(&str)) -> Result<()> {
     if signature().is_empty() {
         return Err("Rebuild needs to know your voice. Record a sample in the My Voice tab first.".into());
     }
-    if REF.lock().unwrap().as_ref().map(|r| r.sig == sig).unwrap_or(false) {
+    if REF.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|r| r.sig == sig).unwrap_or(false) {
         return Ok(());
     }
     let cache = config::voice_dir().join("voice_ref.bin");
     if let Some(a) = load_cache(&cache, &sig, 3) {
         let tokens = a[0].1.iter().map(|v| *v as i64).collect();
-        *REF.lock().unwrap() = Some(VoiceRef { sig, tokens, xvec: a[1].clone(), feat: a[2].clone() });
+        *REF.lock().unwrap_or_else(|e| e.into_inner()) = Some(VoiceRef { sig, tokens, xvec: a[1].clone(), feat: a[2].clone() });
         return Ok(());
     }
     let files = voice_files();
@@ -205,35 +205,18 @@ fn learn_voice(s: &Settings, progress: &dyn Fn(&str)) -> Result<()> {
     })?;
     let tf: Vec<f32> = tokens.iter().map(|v| *v as f32).collect();
     save_cache(&cache, &sig, &[(&[tf.len()], &tf), (&xvec.0, &xvec.1), (&feat.0, &feat.1)]);
-    *REF.lock().unwrap() = Some(VoiceRef { sig, tokens, xvec, feat });
+    *REF.lock().unwrap_or_else(|e| e.into_inner()) = Some(VoiceRef { sig, tokens, xvec, feat });
     Ok(())
-}
-
-/// Split at the quietest moment between 45% and 100% of the longest allowed piece.
-fn pieces(x: &[f32], sr: u32, longest: f32) -> Vec<(usize, usize)> {
-    let n = (longest * sr as f32) as usize;
-    let h = (sr / 100) as usize;
-    let (mut out, mut start) = (vec![], 0);
-    while x.len() - start > n {
-        let (lo, hi) = (start + n * 45 / 100, start + n);
-        let e: Vec<f32> = x[lo..hi].chunks(h).map(|c| c.iter().map(|v| v * v).sum::<f32>()).collect();
-        let k = e.iter().enumerate().skip(1).take(e.len().saturating_sub(2)).min_by(|a, b| a.1.total_cmp(b.1)).map(|(i, _)| i);
-        let cut = k.map(|i| lo + i * h + h / 2).unwrap_or(hi);
-        out.push((start, cut));
-        start = cut;
-    }
-    out.push((start, x.len()));
-    out
 }
 
 fn convert_natural(x: &[f32], sr: u32, s: &Settings, progress: &dyn Fn(&str)) -> Result<(Vec<f32>, u32)> {
     learn_voice(s, progress)?;
-    let r = REF.lock().unwrap();
+    let r = REF.lock().unwrap_or_else(|e| e.into_inner());
     let r = r.as_ref().unwrap();
     let x24 = peak_norm(&dsp::resample(x, sr, SR), 0.85);
     let parts = with_natural(s, |n| {
         let mut parts = vec![];
-        for (a, b) in pieces(&x24, SR, PIECE_S) {
+        for (a, b) in audio::pieces(&x24, SR, PIECE_S) {
             if b - a < (SR / 10) as usize {
                 continue;
             }
@@ -262,7 +245,7 @@ struct Match {
 static MATCH: Mutex<Option<Match>> = Mutex::new(None);
 
 fn with_match<T>(s: &Settings, f: impl FnOnce(&mut Match) -> Result<T>) -> Result<T> {
-    let mut g = MATCH.lock().unwrap();
+    let mut g = MATCH.lock().unwrap_or_else(|e| e.into_inner());
     if g.is_none() {
         *g = Some(Match { enc: engines::session(&models::path("match_encoder"), s.threads())?,
                           voc: engines::session(&models::path("match_vocoder"), s.threads())?, pool: None });
@@ -272,11 +255,12 @@ fn with_match<T>(s: &Settings, f: impl FnOnce(&mut Match) -> Result<T>) -> Resul
 
 fn features(m: &mut Match, x16: &[f32]) -> Result<Array2<f32>> {
     let mut rows: Vec<f32> = vec![];
-    for piece in x16.chunks(20 * 16000) {
-        if piece.len() < 4000 {
-            continue;
+    for (a, b) in audio::pieces(x16, 16000, 20.0) {
+        let mut piece = x16[a..b].to_vec();
+        if piece.len() < 1600 {
+            piece.resize(1600, 0.0); // very short sounds still need a tenth of a second to be heard
         }
-        let out = m.enc.run(ort::inputs!["wav" => Tensor::from_array(([1usize, piece.len()], piece.to_vec())).map_err(oe)?]).map_err(oe)?;
+        let out = m.enc.run(ort::inputs!["wav" => Tensor::from_array(([1usize, piece.len()], piece)).map_err(oe)?]).map_err(oe)?;
         rows.extend_from_slice(out[0].try_extract_tensor::<f32>().map_err(oe)?.1);
     }
     Array2::from_shape_vec((rows.len() / 1024, 1024), rows).map_err(|e| e.to_string())

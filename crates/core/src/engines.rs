@@ -3,7 +3,7 @@
 
 use crate::align::Heard;
 use crate::config::{self, Settings};
-use crate::{dsp, models};
+use crate::{audio, dsp, models};
 use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 
@@ -54,7 +54,7 @@ pub fn session(path: &std::path::Path, threads: usize) -> Result<ort::session::S
 static ASR: Mutex<Option<sherpa_onnx::OfflineRecognizer>> = Mutex::new(None);
 
 fn recognizer(threads: usize) -> Result<std::sync::MutexGuard<'static, Option<sherpa_onnx::OfflineRecognizer>>, String> {
-    let mut g = ASR.lock().unwrap();
+    let mut g = ASR.lock().unwrap_or_else(|e| e.into_inner());
     if g.is_none() {
         let d = models::path("listener");
         let f = |n: &str| Some(d.join(n).to_string_lossy().into_owned());
@@ -80,11 +80,11 @@ pub fn listen(x: &[f32], sr: u32, s: &Settings) -> Result<Vec<Heard>, String> {
     let x16: Vec<f32> = x16.iter().map(|v| v / peak * 0.7).collect();
     let g = recognizer(s.threads())?;
     let rec = g.as_ref().unwrap();
-    let chunk = 28 * 16000; // long takes are heard in 28 s pieces
+    // long takes are heard in pieces of up to 14 s, cut at pauses: on longer stretches the
+    // listener tends to skip words, especially when phrases repeat
     let mut out: Vec<Heard> = vec![];
-    let mut off = 0;
-    while off < x16.len() {
-        let piece = &x16[off..(off + chunk).min(x16.len())];
+    for (off, end) in audio::pieces(&x16, 16000, 14.0) {
+        let piece = &x16[off..end];
         if piece.len() >= 1600 {
             let st = rec.create_stream();
             st.accept_waveform(16000, piece);
@@ -117,7 +117,6 @@ pub fn listen(x: &[f32], sr: u32, s: &Settings) -> Result<Vec<Heard>, String> {
                 }
             }
         }
-        off += chunk;
     }
     let dur = x16.len() as f32 / 16000.0;
     let mut out: Vec<Heard> = out.into_iter().filter(|w| w.word.chars().any(|c| c.is_alphanumeric())).collect();
@@ -148,7 +147,7 @@ pub fn denoise(x: &[f32], sr: u32, level: &str, threads: usize) -> Result<Vec<f3
     if x.len() < sr as usize / 4 || !models::have("denoiser") {
         return Ok(x.to_vec());
     }
-    let mut list = DENOISERS.lock().unwrap();
+    let mut list = DENOISERS.lock().unwrap_or_else(|e| e.into_inner());
     let key = att as i32;
     if !list.iter().any(|(k, _)| *k == key) {
         let mut cfg = sherpa_onnx::OfflineSpeechDenoiserConfig::default();

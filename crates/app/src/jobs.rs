@@ -7,6 +7,7 @@ use std::sync::{Mutex, OnceLock};
 pub type Work = Box<dyn FnOnce(&dyn Fn(&str)) -> Result<(), String> + Send>;
 
 struct Job {
+    id: u64,
     key: String,
     label: String,
     state: String, // queued | running | error
@@ -15,22 +16,28 @@ struct Job {
 
 static JOBS: Mutex<Vec<Job>> = Mutex::new(Vec::new());
 
-fn queue() -> &'static Mutex<Sender<(String, Work)>> {
-    static Q: OnceLock<Mutex<Sender<(String, Work)>>> = OnceLock::new();
+static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
+fn lock() -> std::sync::MutexGuard<'static, Vec<Job>> {
+    JOBS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn queue() -> &'static Mutex<Sender<(u64, Work)>> {
+    static Q: OnceLock<Mutex<Sender<(u64, Work)>>> = OnceLock::new();
     Q.get_or_init(|| {
-        let (tx, rx) = channel::<(String, Work)>();
+        let (tx, rx) = channel::<(u64, Work)>();
         std::thread::Builder::new().name("glib-worker".into()).spawn(move || {
-            for (key, work) in rx {
-                set(&key, |j| j.state = "running".into());
-                let k = key.clone();
-                let note = move |m: &str| set(&k, |j| j.note = m.to_string());
+            for (id, work) in rx {
+                set(id, |j| j.state = "running".into());
+                let key = lock().iter().find(|j| j.id == id).map(|j| j.key.clone()).unwrap_or_default();
+                let note = move |m: &str| set(id, |j| j.note = m.to_string());
                 let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(&note)))
                     .unwrap_or_else(|p| Err(panic_text(&p)));
                 match result {
-                    Ok(()) => JOBS.lock().unwrap().retain(|j| j.key != key),
+                    Ok(()) => lock().retain(|j| j.id != id),
                     Err(e) => {
                         crate::log(&format!("job {key} failed: {e}"));
-                        set(&key, |j| {
+                        set(id, |j| {
                             j.state = "error".into();
                             j.note = plain(&e);
                         })
@@ -55,37 +62,39 @@ pub fn plain(e: &str) -> String {
     e.chars().take(300).collect()
 }
 
-fn set(key: &str, f: impl FnOnce(&mut Job)) {
-    if let Some(j) = JOBS.lock().unwrap().iter_mut().find(|j| j.key == key) {
+fn set(id: u64, f: impl FnOnce(&mut Job)) {
+    if let Some(j) = lock().iter_mut().find(|j| j.id == id) {
         f(j);
     }
 }
 
-/// Queue a job unless the same one is already waiting or running.
+/// Queue a job unless the same one is already waiting. If the same one is running right now, it
+/// is queued again, so the newest take or text is always the one that ends up processed.
 pub fn submit(key: &str, label: &str, work: Work) {
+    let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     {
-        let mut jobs = JOBS.lock().unwrap();
-        if jobs.iter().any(|j| j.key == key && j.state != "error") {
+        let mut jobs = lock();
+        if jobs.iter().any(|j| j.key == key && j.state == "queued") {
             return;
         }
-        jobs.retain(|j| j.key != key);
-        jobs.push(Job { key: key.into(), label: label.into(), state: "queued".into(), note: String::new() });
+        jobs.retain(|j| !(j.key == key && j.state == "error"));
+        jobs.push(Job { id, key: key.into(), label: label.into(), state: "queued".into(), note: String::new() });
     }
-    let _ = queue().lock().unwrap().send((key.to_string(), work));
+    let _ = queue().lock().unwrap_or_else(|e| e.into_inner()).send((id, work));
 }
 
 pub fn list() -> Value {
-    Value::Array(JOBS.lock().unwrap().iter().map(|j| json!({"key": j.key, "label": j.label, "state": j.state, "note": j.note})).collect())
+    Value::Array(lock().iter().map(|j| json!({"key": j.key, "label": j.label, "state": j.state, "note": j.note})).collect())
 }
 
 pub fn busy() -> bool {
-    JOBS.lock().unwrap().iter().any(|j| j.state != "error")
+    lock().iter().any(|j| j.state != "error")
 }
 
 pub fn clear_errors() {
-    JOBS.lock().unwrap().retain(|j| j.state != "error");
+    lock().retain(|j| j.state != "error");
 }
 
 pub fn forget(key: &str) {
-    JOBS.lock().unwrap().retain(|j| !(j.key == key && j.state == "error"));
+    lock().retain(|j| !(j.key == key && j.state == "error"));
 }

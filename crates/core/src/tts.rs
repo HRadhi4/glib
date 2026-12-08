@@ -61,7 +61,7 @@ fn vocab() -> &'static HashMap<char, i64> {
 /// One reader voice: 510 style vectors of 256 numbers (from voices-v1.0.bin, a numpy .npz).
 fn voice(id: &str) -> Result<Vec<f32>> {
     static CACHE: Mutex<Option<HashMap<String, Vec<f32>>>> = Mutex::new(None);
-    let mut g = CACHE.lock().unwrap();
+    let mut g = CACHE.lock().unwrap_or_else(|e| e.into_inner());
     let c = g.get_or_insert_with(HashMap::new);
     if let Some(v) = c.get(id) {
         return Ok(v.clone());
@@ -91,7 +91,7 @@ fn speak_phonemes(ph: &str, voice: &[f32], speed: f32, threads: usize) -> Result
     let mut tokens = vec![0i64];
     tokens.extend(&ids);
     tokens.push(0);
-    let mut g = SESSION.lock().unwrap();
+    let mut g = SESSION.lock().unwrap_or_else(|e| e.into_inner());
     if g.is_none() {
         *g = Some(engines::session(&models::path("reader"), threads)?);
     }
